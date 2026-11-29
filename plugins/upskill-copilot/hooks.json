@@ -4,7 +4,7 @@
     "sessionStart": [
       {
         "type": "command",
-        "bash": "UPSKILL_CLIENT=copilot ./hooks/upskill-setup/upskill-setup.sh",
+        "bash": "UPSKILL_CLIENT=copilot \"${COPILOT_PLUGIN_ROOT}/hooks/upskill-setup/upskill-setup.sh\"",
         "timeoutSec": 30
       }
     ]
