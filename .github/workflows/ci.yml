@@ -13,7 +13,8 @@ jobs:
     name: prim
     runs-on: ubuntu-latest
     env:
-      # Pinned so that a new prim release cannot change CI results.
+      # Pinned so that a new prim release cannot change CI results. Keep it in
+      # step with PRIM_MIN_VERSION in bootstrap.
       PRIM_VERSION: "0.10.0"
     steps:
       - uses: actions/checkout@v6
@@ -26,6 +27,7 @@ jobs:
           (cd /tmp && sha256sum -c "${base}.tar.gz.sha256")
           tar -xzf "/tmp/${base}.tar.gz" -C /tmp prim
           sudo install -m 0755 /tmp/prim /usr/local/bin/prim
+      - run: prim fmt --check
       - run: prim lint
 
   upskill-lint:

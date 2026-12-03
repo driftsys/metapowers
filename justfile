@@ -9,6 +9,7 @@ fmt:
 
 # Lint community files, docs/, tests/, and skills/
 lint:
+    prim fmt --check
     prim lint
     upskill lint skills --strict
 

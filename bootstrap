@@ -6,6 +6,7 @@ MIN_VERSION="0.12.1"
 REPO="driftsys/git-std"
 
 # Minimum prim version required by this project (formatter and linter).
+# Keep it in step with PRIM_VERSION in .github/workflows/ci.yml.
 PRIM_MIN_VERSION="0.10.0"
 INSTALL_DIR="${GIT_STD_INSTALL_DIR:-$HOME/.local/bin}"
 

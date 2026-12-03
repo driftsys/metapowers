@@ -1,5 +1,7 @@
 root = true
 [*.md]
+prim_mdlint_strict = true
+[CHANGELOG.md]
 prim_mdlint_strict = false
 [docs/**.md]
 prim_mdlint_strict = true
@@ -9,3 +11,5 @@ prim_mdlint_strict = false
 prim_mdlint_strict = false
 [**/SUMMARY.md]
 prim_mdlint_strict = false
+[tests/**.md]
+prim_mdlint_disable = MD080

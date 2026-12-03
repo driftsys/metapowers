@@ -128,8 +128,8 @@ bare-slug decision records with no `AD-` id, or dated files in a flat
 
 ```bash
 just fmt                     # format Markdown and config files (prim fmt + upskill fmt)
-just lint                    # lint Markdown and config files (prim lint + upskill lint)
-just verify                  # commit lint + markdown lint — run before PR
+just lint                    # check formatting and lint (prim fmt --check, prim lint, upskill lint)
+just verify                  # commit lint + lint + tests — run before PR
 
 upskill new skill <name>     # scaffold skills/<name>/SKILL.md
 upskill new rule <name>      # scaffold skills/<name>/RULE.md
@@ -154,8 +154,8 @@ review flow.
 - **One item per directory.** Each skill or rule gets its own directory under
   `skills/`. Do not bundle multiple items into one directory unless they share a
   name and represent a tightly-coupled set (see format spec §2.1).
-- **Validate before commit.** Run `upskill lint --strict` and `prim lint` before
-  submitting a PR. Generated content must pass both.
+- **Validate before commit.** Run `upskill lint --strict`, `prim fmt --check`
+  and `prim lint` before submitting a PR. Generated content must pass all three.
 - **Single PR = item + examples + docs.** Every pull request ships the authored
   item, any supporting examples, and updated documentation together.
 - **Commits.** Use Conventional Commits — `feat`, `fix`, `refactor`, `docs`,

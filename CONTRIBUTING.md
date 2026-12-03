@@ -80,17 +80,18 @@ upskill new rule <name>      # scaffolds skills/<name>/RULE.md
 ### Validate before commit
 
 ```bash
-just fmt                     # format Markdown (community files + docs/)
-just lint                    # lint Markdown (prim lint + upskill lint)
-just verify                  # commit lint + markdown lint — run before PR
+just fmt                     # format Markdown and config files (prim fmt + upskill fmt)
+just lint                    # check formatting and lint (prim fmt --check, prim lint, upskill lint)
+just verify                  # commit lint + lint + tests — run before PR
 
 upskill lint                 # validate items against the format spec
 upskill lint --strict        # CI mode (warnings become errors)
 upskill fmt                  # canonicalise YAML frontmatter
 ```
 
-`just fmt` / `just lint` cover community files and `docs/`. Item content under
-`skills/` and `bundles/` is validated and formatted via `upskill`.
+`just fmt` / `just lint` run `prim` over the whole tree except the paths in
+`.primignore`. Item content under `skills/` and `bundles/` is validated and
+formatted via `upskill`.
 
 A change under `skills/` can change the generated plugins in `packed/` and the
 two marketplace files. Regenerate them with the upskill release that
