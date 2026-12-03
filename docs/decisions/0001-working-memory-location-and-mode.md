@@ -1,9 +1,9 @@
 # AD-0001: Working-memory location, lifecycle, and mode
 
 **Context.** A Superpowers session produces specs and plans (working memory)
-that must be visible to collaborators yet never become a shadow source of
-truth. We need one place for in-progress work, a rule for what happens to the
-raw artifacts after gardening, and a default for whether that work is shared.
+that must be visible to collaborators yet never become a shadow source of truth.
+We need one place for in-progress work, a rule for what happens to the raw
+artifacts after gardening, and a default for whether that work is shared.
 
 **Options.** Top-level `wip/superpowers/` with a separate `archive/`; a
 gitignored `.scratch/`; working memory under `docs/` (`docs/wip/` +
@@ -23,4 +23,5 @@ than git archaeology. Bad — a tracked `docs/wip/` must be gardened before merg
 recovery of the raw.
 
 Supersedes: the working-memory-lifecycle technote's `wip/superpowers/` path.
-Related: [AD-0002](0002-gardening-gate.md), [AD-0003](0003-durable-records-taxonomy.md)
+Related: [AD-0002](0002-gardening-gate.md),
+[AD-0003](0003-durable-records-taxonomy.md)

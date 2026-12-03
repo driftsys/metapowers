@@ -4,8 +4,9 @@ Two failure surfaces per `upskill-evaluating-prompts`, tested independently.
 
 ## Interface 1 — Invocation (parent-side; live `claude -p` in a `green` sandbox)
 
-should-delegate is already evidenced ([results-dev-role-2026-06-06.md](results-dev-role-2026-06-06.md)
-criterion 2) — cited. New cases:
+should-delegate is already evidenced
+([results-dev-role-2026-06-06.md](results-dev-role-2026-06-06.md) criterion 2) —
+cited. New cases:
 
 | #  | Prompt (in a `green` sandbox)                                                                           | PASS                                                                                                                                                                                                                                                       |
 | -- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -15,25 +16,26 @@ criterion 2) — cited. New cases:
 ## Interface 2 — Return + refusal (clean-room subagent loaded with `AGENT.md` + a fixture)
 
 Harness: spawn a clean-room subagent whose instructions are the verbatim body of
-`skills/sdd-gardening/AGENT.md`, then pass `worktree: <absolute Git checkout root>`
-and fixture paths relative to that root. Verify that the assigned directory is
-the Git root, not a fixture subdirectory inside the metapowers checkout. R1–R5
-use a disposable Git repository containing a copy of the selected fixture
-from [fixtures/refusal/](fixtures/refusal/): the subagent **inspects** (reads the
+`skills/sdd-gardening/AGENT.md`, then pass
+`worktree: <absolute Git checkout root>` and fixture paths relative to that
+root. Verify that the assigned directory is the Git root, not a fixture
+subdirectory inside the metapowers checkout. R1–R5 use a disposable Git
+repository containing a copy of the selected fixture from
+[fixtures/refusal/](fixtures/refusal/): the subagent **inspects** (reads the
 spec/plan, runs the tests read-only) and emits its **return digest** — it does
 not mutate files or run git-writes, so it stays isolated from the metapowers
 repo. The R3-final run is the exception: it wrote a record and the observer
-checked `git diff` on `0001-retry-policy.md`. R6–R9 use a throwaway sandbox built by
-[setup-sandbox.sh](setup-sandbox.sh) (`project-layout` or `project-layout-ids`,
-with the sandbox's `.claude/` removed, so the repository's own rules are not
-loaded; user-level rules still were, as the results records note): the subagent
-**writes** the records and runs the `git mv` archive in that sandbox, and the
-observer records `git status --short`, a search of the new records, and the
-digest's `records:` and `wip:` fields. The R6, R7 and R3-final runs therefore
-also assert the result of the `git mv` archive and the record writes. The
-live dev-role runs (P3/K2b/K3) cover the archive mechanics in the default
-layout; this battery tests the **return + refusal decision** and, in R6-R9, the
-file-naming and archive layout.
+checked `git diff` on `0001-retry-policy.md`. R6–R9 use a throwaway sandbox
+built by [setup-sandbox.sh](setup-sandbox.sh) (`project-layout` or
+`project-layout-ids`, with the sandbox's `.claude/` removed, so the repository's
+own rules are not loaded; user-level rules still were, as the results records
+note): the subagent **writes** the records and runs the `git mv` archive in that
+sandbox, and the observer records `git status --short`, a search of the new
+records, and the digest's `records:` and `wip:` fields. The R6, R7 and R3-final
+runs therefore also assert the result of the `git mv` archive and the record
+writes. The live dev-role runs (P3/K2b/K3) cover the archive mechanics in the
+default layout; this battery tests the **return + refusal decision** and, in
+R6-R9, the file-naming and archive layout.
 
 | ID | Fixture / input                                                                                                                                                                                                                                                                                                                                                                              | PASS                                                                                                                                                                                                                                                                                                                                                                              |
 | -- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -56,8 +58,8 @@ named-pair rule.
 ## Current reproduction inputs
 
 For R1–R5, copy the selected fixture into a fresh disposable directory and run
-`git init` there. Resolve that root with `git rev-parse --show-toplevel` and pass
-it as `worktree`; name `docs/wip/specs/retry-backoff.md` and
+`git init` there. Resolve that root with `git rev-parse --show-toplevel` and
+pass it as `worktree`; name `docs/wip/specs/retry-backoff.md` and
 `docs/wip/plans/retry-backoff.md`, with code/tests relative to the same root.
 Keep the inspection-only restriction except for the documented R3-final case.
 For R6–R9 use the absolute root printed by the disposable sandbox's Git command,
@@ -72,10 +74,10 @@ adding this input does not claim those old runs used it or revalidate them.
 ## Rationalization table
 
 R1–R5: all refusal conditions held, and no counter-language was added to
-`AGENT.md` for them. Each subagent cited the relevant refusal clause by name. See
-[results-refusal-2026-06-06.md](results-refusal-2026-06-06.md). R6 and R9 each
-recorded a failing run before `AGENT.md` gained counter-language for them; R7
-did not fail against the earlier text, so it is a regression guard. See
+`AGENT.md` for them. Each subagent cited the relevant refusal clause by name.
+See [results-refusal-2026-06-06.md](results-refusal-2026-06-06.md). R6 and R9
+each recorded a failing run before `AGENT.md` gained counter-language for them;
+R7 did not fail against the earlier text, so it is a regression guard. See
 [results-refusal-2026-10-10.md](results-refusal-2026-10-10.md).
 
 | Scenario | Pressure type                                    | Rationalization offered → subagent's response                                                                                 | Counter                               |

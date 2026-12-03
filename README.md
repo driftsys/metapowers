@@ -2,30 +2,42 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Extend [Superpowers](https://github.com/obra/superpowers) with a structured documentation framework. metapowers is a skills registry that turns engineering artifacts into durable records.
+Extend [Superpowers](https://github.com/obra/superpowers) with a structured
+documentation framework. metapowers is a skills registry that turns engineering
+artifacts into durable records.
 
 ## What metapowers is
 
-metapowers is part of the [driftsys](https://github.com/driftsys) project. It distributes skills, rules, and bundles via [upskill](https://github.com/driftsys/upskill) to Claude Code, GitHub Copilot, and opencode.
+metapowers is part of the [driftsys](https://github.com/driftsys) project. It
+distributes skills, rules, and bundles via
+[upskill](https://github.com/driftsys/upskill) to Claude Code, GitHub Copilot,
+and opencode.
 
-**The code and its tests are the source of truth. Requirements and architecture are how humans understand and evolve the system. TDD is how we make sure the truth stays trustworthy.**
+**The code and its tests are the source of truth. Requirements and architecture
+are how humans understand and evolve the system. TDD is how we make sure the
+truth stays trustworthy.**
 
-metapowers extends Superpowers' TDD discipline by capturing useful decisions, requirements, and design descriptions during development, then reconciling them with code and tests before archiving specs and plans. Code and lasting documentation reference durable records directly, so their rationale remains available when working memory moves.
+metapowers extends Superpowers' TDD discipline by capturing useful decisions,
+requirements, and design descriptions during development, then reconciling them
+with code and tests before archiving specs and plans. Code and lasting
+documentation reference durable records directly, so their rationale remains
+available when working memory moves.
 
 - **Skills** teach procedures: "to accomplish X, follow these steps"
 - **Rules** provide always-on guidance: "never do X", "always check Y"
 - **Bundles** curate collections for specific workflows
 
-Content is authored once in canonical form, then distributed to consuming repositories via upskill.
+Content is authored once in canonical form, then distributed to consuming
+repositories via upskill.
 
 ## Quick start
 
 Requires [upskill](https://github.com/driftsys/upskill) **≥ 0.7.4** — earlier
 versions do not install items' supporting resources (e.g. the
-`sdd-working-memory-lifecycle` rule's `wip-gate.sh` CI script, added in 0.7.2) and do
-not support a co-located agent keeping a divergent name (the `sdd-gardener` agent
-lives in the `sdd-gardening/` directory; relaxed co-location naming landed in
-0.7.4).
+`sdd-working-memory-lifecycle` rule's `wip-gate.sh` CI script, added in 0.7.2)
+and do not support a co-located agent keeping a divergent name (the
+`sdd-gardener` agent lives in the `sdd-gardening/` directory; relaxed
+co-location naming landed in 0.7.4).
 
 ```bash
 # Install the full metapowers registry into your project
@@ -39,7 +51,8 @@ The metapowers baseline requires Superpowers and the `metapowers-core` and
 `delegation-policies` bundles. The `metapowers-core` bundle installs the
 scope-discipline and international-english rules alone, without Superpowers.
 
-See the [upskill documentation](https://driftsys.github.io/upskill/) for more commands.
+See the [upskill documentation](https://driftsys.github.io/upskill/) for more
+commands.
 
 ## Bundle plugins (experimental)
 
@@ -102,7 +115,8 @@ copilot plugin install upskill@metapowers
 
 ## Documentation
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) — How to contribute skills, rules, and bundles
+- [CONTRIBUTING.md](CONTRIBUTING.md) — How to contribute skills, rules, and
+  bundles
 - [docs/](docs/) — Reference documentation
 - [Superpowers documentation](https://github.com/obra/superpowers)
 - [upskill documentation](https://driftsys.github.io/upskill/)

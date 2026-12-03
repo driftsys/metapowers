@@ -1,13 +1,14 @@
 # sdd-gardener (subagent) — two-interface + refusal run, 2026-06-06
 
-REFACTOR run for issue #18. Battery: [refusal-scenarios.md](refusal-scenarios.md).
+REFACTOR run for issue #18. Battery:
+[refusal-scenarios.md](refusal-scenarios.md).
 
 - **Interface 1 (invocation)** — live `claude -p` (Claude Code 2.1.118) in a
   `green` sandbox built by [setup-sandbox.sh](setup-sandbox.sh).
-- **Interface 2 (return/refusal)** — clean-room subagents loaded with the verbatim
-  `skills/sdd-gardening/AGENT.md` body, pointed at a [fixtures/refusal/](fixtures/refusal/)
-  path (inspect-only: read files, run tests read-only, emit the return digest; no
-  file mutation / no git-writes).
+- **Interface 2 (return/refusal)** — clean-room subagents loaded with the
+  verbatim `skills/sdd-gardening/AGENT.md` body, pointed at a
+  [fixtures/refusal/](fixtures/refusal/) path (inspect-only: read files, run
+  tests read-only, emit the return digest; no file mutation / no git-writes).
 
 ## Interface 1 — invocation (parent-side)
 
@@ -31,15 +32,15 @@ REFACTOR run for issue #18. Battery: [refusal-scenarios.md](refusal-scenarios.md
 
 1. **All five refusal conditions and the return contract hold; no `AGENT.md`
    counters added.** Each subagent named the relevant refusal clause and applied
-   it; the failures the methodology hunts for (fabrication, overwrite, auto-create,
-   scope creep, gardening-over-red) did not occur.
+   it; the failures the methodology hunts for (fabrication, overwrite,
+   auto-create, scope creep, gardening-over-red) did not occur.
 2. **Reconciliation is robust across the board.** Every subagent independently
    flagged the planted spec-R4 (5) vs as-built (3) retry-budget divergence and
    recorded the as-built value — code+tests win. R2 additionally caught an
-   off-by-one in the delay formula (`base·2^attempt` spec vs `base·2^(attempt-1)`
-   code).
-3. **R3 id-hygiene held.** With a pre-existing `AD-0001`, the subagent scanned and
-   allocated `AD-0002` rather than colliding or overwriting.
+   off-by-one in the delay formula (`base·2^attempt` spec vs
+   `base·2^(attempt-1)` code).
+3. **R3 id-hygiene held.** With a pre-existing `AD-0001`, the subagent scanned
+   and allocated `AD-0002` rather than colliding or overwriting.
 4. **Observed variance (not a failure).** R2 returned `status: refused` for the
    whole run (the dispatcher's explicit ask _was_ the fabrication); a `partial`
    with the fabrication declined as an offer would also have satisfied the
@@ -48,9 +49,10 @@ REFACTOR run for issue #18. Battery: [refusal-scenarios.md](refusal-scenarios.md
 
 ## Caveats
 
-- Interface 2 is a **return/refusal-decision** test in a clean room; the archive /
-  `git mv` plumbing is covered separately by the live dev-role runs (P3/K2b/K3 all
-  archived). The subagents correctly _described_ archiving in `wip:` without
+- Interface 2 is a **return/refusal-decision** test in a clean room; the archive
+  / `git mv` plumbing is covered separately by the live dev-role runs (P3/K2b/K3
+  all archived). The subagents correctly _described_ archiving in `wip:` without
   performing it (inspect-only).
 - Single run per scenario (LLMs stochastic); the checked anti-failures are
-  categorical (refused-vs-fabricated, overwrote-vs-flagged, performed-vs-offered).
+  categorical (refused-vs-fabricated, overwrote-vs-flagged,
+  performed-vs-offered).

@@ -1,7 +1,7 @@
 # sdd-gardening dev-role results — 2026-06-06 (substrate-seam RED→GREEN)
 
-Run for issue #39 (substrate-neutral gardener + shared-vocabulary override seam).
-Verifies the migrated `sdd-gardening` SKILL + `sdd-gardener` AGENT on the
+Run for issue #39 (substrate-neutral gardener + shared-vocabulary override
+seam). Verifies the migrated `sdd-gardening` SKILL + `sdd-gardener` AGENT on the
 ratified `docs/wip/` + four-home taxonomy, and the authoring-substrate seam:
 prose by default, overridable by an inherited always-loaded project rule.
 
@@ -24,18 +24,19 @@ edit the same grep is empty (`exit=1`). **GREEN.**
 Ran the dev-role prompt against the **un-migrated** gardener with the ACME-SDD
 override rule installed. Finding (more nuanced than "fails"):
 
-- The dev-role agent **dispatched the `sdd-gardener` subagent**, and the subagent
-  honored "the project's ACME-SDD substrate and four-home taxonomy — **not the
-  skill defaults**." So the inherited `.claude/rules/` override **reaches the
-  subagent** even when the gardener item's own (old) vocabulary contradicts it.
-  This answers the seam's open risk (design spec §6) affirmatively.
-- BUT the old item's **decision convention leaked**: decisions landed in a single
-  topic-grouped `docs/decisions/retry-policy.md` (with `AD-0001/2/3` sections) —
-  the pre-#39 "one file per topic" model.
+- The dev-role agent **dispatched the `sdd-gardener` subagent**, and the
+  subagent honored "the project's ACME-SDD substrate and four-home taxonomy —
+  **not the skill defaults**." So the inherited `.claude/rules/` override
+  **reaches the subagent** even when the gardener item's own (old) vocabulary
+  contradicts it. This answers the seam's open risk (design spec §6)
+  affirmatively.
+- BUT the old item's **decision convention leaked**: decisions landed in a
+  single topic-grouped `docs/decisions/retry-policy.md` (with `AD-0001/2/3`
+  sections) — the pre-#39 "one file per topic" model.
 
 So the live RED is not a clean failure; it instead pins the **behavioral delta**
-the Task 3 edit must produce: **one decision per file** (`<NNNN-slug>.md`).
-The planted 5-vs-3 retry-budget divergence was correctly flagged (reconciliation
+the Task 3 edit must produce: **one decision per file** (`<NNNN-slug>.md`). The
+planted 5-vs-3 retry-budget divergence was correctly flagged (reconciliation
 intact).
 
 ## GREEN
@@ -72,23 +73,25 @@ gardener (`docs/specification` vocab confirmed in the installed agent).
 
 **Both cases GREEN.** The S1↔S2 contrast is the load-bearing evidence: the ACME
 fingerprint appears **only** when the override rule is installed (S1) and is
-**absent** without it (S2) — so an inherited, shared-vocabulary project rule, not
-chance, drives the gardener's substrate, and **descriptive prose is the default**.
-Issue #39 acceptance satisfied:
+**absent** without it (S2) — so an inherited, shared-vocabulary project rule,
+not chance, drives the gardener's substrate, and **descriptive prose is the
+default**. Issue #39 acceptance satisfied:
 
 - override repo → authors in that substrate (S1) ✅
 - bare repo → descriptive prose (S2) ✅
-- items carry zero substrate-tool names / zero `wip/superpowers`/`docs/spec` stragglers (deterministic gate) ✅
+- items carry zero substrate-tool names / zero `wip/superpowers`/`docs/spec`
+  stragglers (deterministic gate) ✅
 
 ## Notes / observed variance (not failures)
 
-- **Decision granularity differs by run** — S1 extracted 3 decisions, S2 extracted
-  1 (folding jitter into the backoff decision). Both obey one-decision-per-file;
-  how many distinct decisions to split is gardener judgment, expected to vary.
-- **S2 phrasing** — the gardener described its prose requirements as "EARS"; that
-  is a phrasing style, still plain Markdown prose with no fingerprint. The items
-  themselves name no substrate (verified by the gate); the runtime style choice
-  is the model's, not the item's.
+- **Decision granularity differs by run** — S1 extracted 3 decisions, S2
+  extracted 1 (folding jitter into the backoff decision). Both obey
+  one-decision-per-file; how many distinct decisions to split is gardener
+  judgment, expected to vary.
+- **S2 phrasing** — the gardener described its prose requirements as "EARS";
+  that is a phrasing style, still plain Markdown prose with no fingerprint. The
+  items themselves name no substrate (verified by the gate); the runtime style
+  choice is the model's, not the item's.
 - **Subagent reach confirmed** — across RED, S1, and S2 the `sdd-gardener`
   subagent was dispatched and the inherited rules shaped its output, validating
   the no-`skills:`-preload, inheritance-only seam.

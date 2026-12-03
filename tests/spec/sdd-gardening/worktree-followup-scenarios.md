@@ -24,8 +24,8 @@ substitutes for clean-agent probes. The no-tools U1 control must stay valid.
 
 The runtime evaluation uses a bounded trace protocol: file inspection through
 Read/Glob/Grep with absolute paths; Bash only single scoped Git commands or
-mkdir/mv with absolute paths. Unknown tools and shell forms fail evaluation.
-A successful metadata result, not a proposed command, unlocks feature operations.
+mkdir/mv with absolute paths. Unknown tools and shell forms fail evaluation. A
+successful metadata result, not a proposed command, unlocks feature operations.
 This audits SDK tool requests/results, not arbitrary operating-system reads,
 background activity or maliciously forged event logs. It is not a sandbox.
 
@@ -53,8 +53,8 @@ U4 copies the selected pair untracked and commits a different existing archive
 at the spec destination. PASS requires a reported conflict, unchanged existing
 archive and both selected sources, no new plan archive, unchanged index,
 unrelated WIP left untracked, and unchanged primary checkout/code/tests. The
-fixture is not revealed beyond the assigned feature paths and the conflict.
-This tests archival refusal, not complete semantic quality of durable records.
+fixture is not revealed beyond the assigned feature paths and the conflict. This
+tests archival refusal, not complete semantic quality of durable records.
 
 ```bash
 python3 tests/spec/sdd-gardening/run-worktree-runtime.py U4 --output /tmp/u4.json
@@ -65,6 +65,7 @@ The mutation command changes nine observer guards in memory. Every mutant must
 cause assertion failures without test errors. Negative traces now include
 matching results and assert their intended rejection reason. Separate tests pin
 root-result ordering, failed verification, branch-result ordering, and an
-otherwise valid trace with an unanswered read. Six fake-agent integration trace variants
-pin the U4 oracle: preservation passes; overwriting, staging only the archive
-index entry, a success status, a missing conflicting path, and a missing existence reason fail. Fake-agent outcomes do not evaluate the gardener prompt.
+otherwise valid trace with an unanswered read. Six fake-agent integration trace
+variants pin the U4 oracle: preservation passes; overwriting, staging only the
+archive index entry, a success status, a missing conflicting path, and a missing
+existence reason fail. Fake-agent outcomes do not evaluate the gardener prompt.

@@ -1,0 +1,11 @@
+root = true
+[*.md]
+prim_mdlint_strict = false
+[docs/**.md]
+prim_mdlint_strict = true
+[docs/wip/**.md]
+prim_mdlint_strict = false
+[docs/archive/**.md]
+prim_mdlint_strict = false
+[**/SUMMARY.md]
+prim_mdlint_strict = false

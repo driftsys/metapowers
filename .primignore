@@ -1,0 +1,9 @@
+skills/
+packed/
+plugins/
+.scratch/
+.claude-plugin/
+.github/plugin/
+tests/spec/**/runs/
+LICENSE
+tests/spec/**/fixtures/

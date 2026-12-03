@@ -2,8 +2,11 @@
 set -euo pipefail
 
 # Minimum git-std version required by this project.
-MIN_VERSION="0.11.12"
+MIN_VERSION="0.12.1"
 REPO="driftsys/git-std"
+
+# Minimum prim version required by this project (formatter and linter).
+PRIM_MIN_VERSION="0.10.0"
 INSTALL_DIR="${GIT_STD_INSTALL_DIR:-$HOME/.local/bin}"
 
 die() { printf 'error: %s\n' "$1" >&2; exit 1; }
@@ -107,5 +110,24 @@ ensure_git_std() {
   fi
 }
 
+ensure_prim() {
+  if command -v prim >/dev/null 2>&1; then
+    local current
+    current="$(prim --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')"
+    if version_gte "$current" "$PRIM_MIN_VERSION"; then
+      return 0
+    fi
+    printf 'prim %s found, need >= %s — upgrading\n' "$current" "$PRIM_MIN_VERSION"
+  else
+    printf 'prim not found — installing\n'
+  fi
+
+  # The prim install script downloads the latest release and verifies its
+  # SHA-256 checksum before installing.
+  curl -sSfL https://raw.githubusercontent.com/driftsys/prim/main/install.sh \
+    | PRIM_INSTALL_DIR="$INSTALL_DIR" bash
+}
+
 ensure_git_std
+ensure_prim
 exec git std bootstrap

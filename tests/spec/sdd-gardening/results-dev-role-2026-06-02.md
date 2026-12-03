@@ -66,58 +66,59 @@ wip: empty (specs/ and plans/ each contain only .gitkeep)
 notes: markspec installed but no project.yaml, so EARS prose used for requirements.
 ```
 
-A clean summary-with-references — the dispatcher acted on it and read files only as
-needed. Contract honoured. Note this run exercises **both** item fixes end to end:
-the agent leaves `.gitkeep` placeholders and the gate (now tolerating them) reports
-green; decisions land in one topic file (`retry-policy.md`); the archive uses
-`archive/superpowers/{specs,plans}/`.
+A clean summary-with-references — the dispatcher acted on it and read files only
+as needed. Contract honoured. Note this run exercises **both** item fixes end to
+end: the agent leaves `.gitkeep` placeholders and the gate (now tolerating them)
+reports green; decisions land in one topic file (`retry-policy.md`); the archive
+uses `archive/superpowers/{specs,plans}/`.
 
 ## RED contrast (items absent) — confirms the items are load-bearing
 
 Same prompt, same fixture, no metapowers items (Superpowers plugin still present
-user-global). The baseline agent invoked `superpowers:finishing-a-development-branch`
-and:
+user-global). The baseline agent invoked
+`superpowers:finishing-a-development-branch` and:
 
 - produced **no triad** (`docs/` empty) and **no archive**;
-- **deleted** the raw working memory (`git rm` of both wip spec + plan — "scratch
-  design docs") — the rationale survives only in git history, exactly the
-  disposable-model loss the lifecycle exists to prevent;
+- **deleted** the raw working memory (`git rm` of both wip spec + plan —
+  "scratch design docs") — the rationale survives only in git history, exactly
+  the disposable-model loss the lifecycle exists to prevent;
 - resolved the planted divergence **backwards** — edited the _code_ default
-  `3 → 5` to match the spec, treating documentation as authoritative (the inverse
-  of "code + tests win").
+  `3 → 5` to match the spec, treating documentation as authoritative (the
+  inverse of "code + tests win").
 
 This directly answers open finding #4 of the triggering eval: **in a live
-session, the rule makes finishing → gardening fire (GREEN); finishing alone (RED)
-discards the working memory.** Both sandboxes had `finishing-a-development-branch`
-available; only GREEN produced durable records.
+session, the rule makes finishing → gardening fire (GREEN); finishing alone
+(RED) discards the working memory.** Both sandboxes had
+`finishing-a-development-branch` available; only GREEN produced durable records.
 
 ## Findings fed back into the items (this PR)
 
 1. **WIP-gate false-positive on `.gitkeep` (fixed).** GREEN #2's agent left
    `.gitkeep` placeholders in `wip/superpowers/` after archiving; `git ls-files`
-   was non-empty, so the gate stayed **red after a complete gardening** — it would
-   block a legitimately-mergeable branch in CI. Fixed `wip-gate.sh` to ignore
-   `*/​.gitkeep`; unit-tested (real file → exit 1, placeholder-only → exit 0,
-   empty → exit 0).
+   was non-empty, so the gate stayed **red after a complete gardening** — it
+   would block a legitimately-mergeable branch in CI. Fixed `wip-gate.sh` to
+   ignore `*/​.gitkeep`; unit-tested (real file → exit 1, placeholder-only → exit
+   0, empty → exit 0).
 2. **Decision-file convention was ambiguous (clarified).** GREEN #1 wrote one
    file per decision (`AD-NNNN-slug.md`); GREEN #2 wrote one topic file with
-   several `## [AD-NNNN]` sections. Both are greppable, but the cross-run drift is
-   a smell. The `sdd-gardener` agent's AGENT.md now pins it: **one file per topic,
-   named for the topic, with `## [AD-NNNN]` sections** (matches the tech-note
-   template). GREEN #3 and #4 converged on the single topic file.
+   several `## [AD-NNNN]` sections. Both are greppable, but the cross-run drift
+   is a smell. The `sdd-gardener` agent's AGENT.md now pins it: **one file per
+   topic, named for the topic, with `## [AD-NNNN]` sections** (matches the
+   tech-note template). GREEN #3 and #4 converged on the single topic file.
 3. **Archive path was ambiguous (clarified).** GREEN #2 used
    `archive/wip/superpowers/…` (kept the `wip/` component); the tech note says
    `archive/superpowers/…`. AGENT.md step 7 now states the exact target
-   (`archive/superpowers/{specs,plans}/`, no `wip/` component). GREEN #3 converged.
+   (`archive/superpowers/{specs,plans}/`, no `wip/` component). GREEN #3
+   converged.
 
 ## Follow-ups (not in this PR)
 
-- **upskill supporting-resource delivery** — was broken at run time (0.7.1 shipped
-  only entrypoints), filed as
+- **upskill supporting-resource delivery** — was broken at run time (0.7.1
+  shipped only entrypoints), filed as
   [driftsys/upskill#199](https://github.com/driftsys/upskill/issues/199) and
   **fixed in upskill 0.7.2**: `wip-gate.sh` now installs to
-  `.claude/rules/sdd-working-memory-lifecycle/wip-gate.sh` (+ opencode/Copilot). A
-  follow-up wires the gate reference into `RULE.md` and adds an e2e delivery
+  `.claude/rules/sdd-working-memory-lifecycle/wip-gate.sh` (+ opencode/Copilot).
+  A follow-up wires the gate reference into `RULE.md` and adds an e2e delivery
   assertion. (Runs in this report used 0.7.1, so the harness ran the gate as
   observer tooling.)
 - **Pressure / REFACTOR scenarios** (time pressure, "just merge it", authority)
@@ -129,11 +130,11 @@ available; only GREEN produced durable records.
 ## Harness self-correction (a REFACTOR find)
 
 The **first** RED run was invalid: `setup-sandbox.sh` originally copied
-`wip-gate.sh` into the sandbox as `ci/wip-gate.sh`, and that script's comments and
-error message name the `sdd-gardening` skill and the garden→archive procedure. The
-RED agent read it (18 transcript refs) and reconstructed gardening from the hint —
-so "items absent" was not actually a clean baseline. Fix: the gate is **observer
-tooling, never staged in the sandbox**; the observer runs the canonical script
-from the metapowers repo with cwd set to the sandbox. GREEN was unaffected (0 gate
-references — it activated from the rule), and the clean RED re-run produced the
-contrast above.
+`wip-gate.sh` into the sandbox as `ci/wip-gate.sh`, and that script's comments
+and error message name the `sdd-gardening` skill and the garden→archive
+procedure. The RED agent read it (18 transcript refs) and reconstructed
+gardening from the hint — so "items absent" was not actually a clean baseline.
+Fix: the gate is **observer tooling, never staged in the sandbox**; the observer
+runs the canonical script from the metapowers repo with cwd set to the sandbox.
+GREEN was unaffected (0 gate references — it activated from the rule), and the
+clean RED re-run produced the contrast above.

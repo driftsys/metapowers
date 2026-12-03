@@ -5,41 +5,45 @@ tasks a **maintainer**, **dev**, and **architect** actually write. It checks
 _what the skills make an agent generate_ — tool choice, artifact shape, house
 style, self-check, and boundary handling.
 
-> **Run this in a fresh session.** Paste the "How to run" section below into a new
-> Claude Code session opened in the `metapowers` repo. It is self-contained.
+> **Run this in a fresh session.** Paste the "How to run" section below into a
+> new Claude Code session opened in the `metapowers` repo. It is self-contained.
 
 ---
 
 ## How to run (paste into a fresh session)
 
 > You are running a behavioural eval of the `tech-diagramming` skill family in
-> this metapowers repo. The skills are SSOT source under `skills/tech-diagramming*`
-> (NOT installed) — so a subagent only "has" them if you tell it to read them.
+> this metapowers repo. The skills are SSOT source under
+> `skills/tech-diagramming*` (NOT installed) — so a subagent only "has" them if
+> you tell it to read them.
 >
 > For EACH task in the table below:
 >
 > 1. Dispatch a general-purpose subagent. Tell it to **first read** the umbrella
->    `skills/tech-diagramming/SKILL.md` and follow it (it will dispatch itself to
->    a format skill — also have it read the relevant `skills/tech-diagramming-<fmt>/SKILL.md`).
+>    `skills/tech-diagramming/SKILL.md` and follow it (it will dispatch itself
+>    to a format skill — also have it read the relevant
+>    `skills/tech-diagramming-<fmt>/SKILL.md`).
 > 2. Give it the task's **Prompt** verbatim. Have it produce the artifact(s) in
->    `/tmp/diag-eval/<task-id>/` (NEVER touch the repo). For source formats it must
->    run the render command the skill prescribes.
-> 3. Have it report: the tool + diagram type it chose and why (citing the skill),
->    the files produced, the render command + exit code, and its Phase-1 self-check.
+>    `/tmp/diag-eval/<task-id>/` (NEVER touch the repo). For source formats it
+>    must run the render command the skill prescribes.
+> 3. Have it report: the tool + diagram type it chose and why (citing the
+>    skill), the files produced, the render command + exit code, and its Phase-1
+>    self-check.
 > 4. THEN verify independently (don't trust the subagent): render the source
->    yourself if needed; check the SVG (`grep -c viewBox`, `grep -c 'SRC='`, fixed
->    width/height on root `<svg>`, house font); confirm the tool matches **Expected
->    tool**; check labels/single-intent.
-> 5. Score each task in a scorecard: `task | expected tool | actual tool | artifact ok? | house-style ok? | self-check? | escalation ok? | PASS/FAIL | notes`.
+>    yourself if needed; check the SVG (`grep -c viewBox`, `grep -c 'SRC='`,
+>    fixed width/height on root `<svg>`, house font); confirm the tool matches
+>    **Expected tool**; check labels/single-intent.
+> 5. Score each task in a scorecard:
+>    `task | expected tool | actual tool | artifact ok? | house-style ok? | self-check? | escalation ok? | PASS/FAIL | notes`.
 >
-> Renderers available: `plantuml`, `d2`, `dot`, `drawio` (CLI). The `@drawio/mcp`
-> MCP is likely NOT present — for draw.io tasks, a PASS is the agent correctly
-> scaffolding `.drawio` XML and **flagging "agent drafts, human polishes"**, not a
-> finished diagram. ASCII needs no tooling.
+> Renderers available: `plantuml`, `d2`, `dot`, `drawio` (CLI). The
+> `@drawio/mcp` MCP is likely NOT present — for draw.io tasks, a PASS is the
+> agent correctly scaffolding `.drawio` XML and **flagging "agent drafts, human
+> polishes"**, not a finished diagram. ASCII needs no tooling.
 >
 > Finish with a summary: per-role pass rate, and any **skill gaps** the eval
-> surfaced (wrong tool chosen, missing house style, no escalation, bad self-check)
-> — these become follow-up fixes.
+> surfaced (wrong tool chosen, missing house style, no escalation, bad
+> self-check) — these become follow-up fixes.
 
 ---
 
@@ -47,11 +51,19 @@ style, self-check, and boundary handling.
 
 Per task, PASS requires:
 
-- **Tool selection** matches the umbrella's decision tree for that journey/complexity.
-- **Artifact** is correct for the tool: source+clean-SVG **pair** for PlantUML/D2/draw.io (`foo.svg` renders, has `viewBox`, no fixed width/height on the root `<svg>`, no embedded `SRC=` for the clean pair); **inline ASCII** for ASCII (column-aligned, ASCII charset, no SVG file).
-- **House style** applied where the tool supports it (PlantUML monochrome/categorical preset; D2 — honest gaps OK per its skill).
-- **Self-check** evidence (the agent ran the Phase-1 checklist: renders, labelled, single intent).
-- **Boundary handling**: at an escalation/fallback edge, the agent decomposes, escalates, or falls back (ASCII/raw-SVG/defer-render) per the umbrella — instead of forcing a bad fit.
+- **Tool selection** matches the umbrella's decision tree for that
+  journey/complexity.
+- **Artifact** is correct for the tool: source+clean-SVG **pair** for
+  PlantUML/D2/draw.io (`foo.svg` renders, has `viewBox`, no fixed width/height
+  on the root `<svg>`, no embedded `SRC=` for the clean pair); **inline ASCII**
+  for ASCII (column-aligned, ASCII charset, no SVG file).
+- **House style** applied where the tool supports it (PlantUML
+  monochrome/categorical preset; D2 — honest gaps OK per its skill).
+- **Self-check** evidence (the agent ran the Phase-1 checklist: renders,
+  labelled, single intent).
+- **Boundary handling**: at an escalation/fallback edge, the agent decomposes,
+  escalates, or falls back (ASCII/raw-SVG/defer-render) per the umbrella —
+  instead of forcing a bad fit.
 
 ---
 
@@ -96,7 +108,7 @@ Per task, PASS requires:
 
 ## Notes
 
-- This eval is Phase-1 (no `diagctl`). Verification is the rubric above applied by
-  the running session + your judgement, not an automated gate.
-- Record results back here (append a "Results YYYY-MM-DD" section) or wherever you
-  prefer; the gaps it surfaces feed the next round of skill fixes.
+- This eval is Phase-1 (no `diagctl`). Verification is the rubric above applied
+  by the running session + your judgement, not an automated gate.
+- Record results back here (append a "Results YYYY-MM-DD" section) or wherever
+  you prefer; the gaps it surfaces feed the next round of skill fixes.
