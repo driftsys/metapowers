@@ -2,12 +2,12 @@
 default:
     @just --list
 
-# Format community files, docs/, tests/, and skills/
+# Format the whole tree except the .primignore paths, then skills/
 fmt:
     prim fmt
     upskill fmt skills
 
-# Lint community files, docs/, tests/, and skills/
+# Check formatting and lint the whole tree except the .primignore paths, then skills/
 lint:
     prim fmt --check
     prim lint

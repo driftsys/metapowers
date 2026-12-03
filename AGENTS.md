@@ -138,9 +138,9 @@ upskill lint --strict        # CI mode
 upskill fmt                  # canonicalise YAML frontmatter
 ```
 
-`just fmt` / `just lint` cover community files and `docs/`. Item content under
-`skills/` and `bundles/` is validated and formatted via `upskill lint` and
-`upskill fmt`.
+`just fmt` / `just lint` run `prim` over the whole tree except the paths in
+`.primignore`. Item content under `skills/` and `bundles/` is validated and
+formatted via `upskill lint` and `upskill fmt`.
 
 ## Workflow
 
