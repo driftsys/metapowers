@@ -35,6 +35,8 @@ records describe the system, they do not drive it.
 
 - When finishing a branch, run the `sdd-gardening` skill before opening or merging
   a `main`-targeting PR, so `docs/wip/` is empty.
+- When `superpowers:finishing-a-development-branch` runs, garden after its test
+  step and before it presents the integration options.
 - Treat a non-empty `docs/wip/` on a `main`-targeting branch as unfinished work,
   not a mergeable state.
 - This rule ships `wip-gate.sh` as a supporting resource (installed alongside it,
