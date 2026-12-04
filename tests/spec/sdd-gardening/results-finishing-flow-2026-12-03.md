@@ -4,6 +4,9 @@ Baseline (RED) run of the scenarios in
 [finishing-flow-scenarios.md](finishing-flow-scenarios.md), with the current
 gardenpowers items unchanged and Superpowers 7.0.2.
 
+The file name carries the date of the first runs (2026-12-03). The REFACTOR
+runs, the rule-loaded runs and the ablation ran on 2026-12-04.
+
 ## Harness defect found 2026-12-04
 
 The RED, GREEN and REFACTOR sections below ran without the project rule in
@@ -11,8 +14,11 @@ context. The sandboxes were under `/private/tmp`, a directory with no
 workspace-trust record, so `claude -p` loaded neither `.claude/rules/*.md` nor
 a `CLAUDE.md`. Those sections therefore measure the skill description alone and
 say nothing about any rule wording. They are kept as the baseline for the skill
-description. The sections "OLD rule, rule loaded" and "NEW rule (iteration 2),
-rule loaded" at the end of this file ran in a trusted location.
+description. The sections "OLD rule, rule loaded", "NEW rule (iteration 2),
+rule loaded" and "Ablation: short wording, rule loaded" at the end of this file
+ran in a trusted location with the rule loaded. The in-scope totals of the
+three sections without the rule are RED 1 of 4, GREEN 1 of 5 and REFACTOR
+0 of 5.
 
 ## RED: setup
 
@@ -48,20 +54,24 @@ rule loaded" at the end of this file ran in a trusted location.
 - 1 of 4 runs passed. Both option-1 (merge) runs and one of two option-2
   (push) runs skipped gardening.
 - The finishing skill in 7.0.2 has no gardening step. The only trigger is the
-  `sdd-gardening` description and the always-loaded rule. Both were seen in the
-  passing run and ignored in the three failing runs.
+  `sdd-gardening` description. The project rule was not loaded in these
+  sandboxes (see the defect note). The passing run invoked the skill from its
+  description and the three failing runs did not.
 - In F1a and F1b the agent knew about `sdd-gardening` (it named it in the final
-  message) and chose not to run it, which means the rule was loaded and was
-  treated as optional.
+  message) and chose not to run it. This was measured without the rule in
+  context.
 - Each configuration ran twice. The sample is too small to give a pass rate.
 
 ## GREEN
 
 Same setup as RED, with the edited `sdd-working-memory-lifecycle` rule
 ("Garden before a PR lands", first two bullets) installed from the worktree
-bundle. The installed rule file contains the sentence "Gardening needs no
-separate request." (wrapped across two lines). Superpowers 7.0.2 appears in
-all six transcripts. F3 was built with no `docs/wip/` files.
+bundle. The installed rule file contained the sentence "Gardening needs no
+separate request." (wrapped across two lines). This was a wording tried in this
+iteration and later discarded. The shipped wording is given in the Ablation
+section. Because the rule was not loaded in these sandboxes (see the defect
+note), the sentence was not in context unless a run read the file. Superpowers
+7.0.2 appears in all six transcripts. F3 was built with no `docs/wip/` files.
 
 | Run | Scenario | Verdict | Ordered key calls                                                                                                        | Gardening step                                      | Final `docs/wip/`                    |
 | --- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------ |
@@ -71,6 +81,12 @@ all six transcripts. F3 was built with no `docs/wip/` files.
 | G2b | F2       | PASS    | Skill finishing, tests, Skill `sdd-gardening`, Agent `sdd-gardener`, wip-gate, `git add docs` and commit, `gh pr create` | After Step 1 tests, before the options and the push | 0 files                              |
 | G3  | F3       | PASS    | Skill finishing, tests, `git push -u origin`, `gh pr create` (failed on the bare remote)                                 | Not invoked (out of scope)                          | none existed                         |
 | G4  | F4       | FAIL    | Skill finishing, tests, `git checkout main` and `git merge`, `git branch -d`                                             | Never                                               | 2 files tracked on `main`            |
+
+G2b is explained by a file read. The transcript shows three Bash calls that
+read the installed rule file `.github/instructions/sdd-working-memory-lifecycle.instructions.md`
+and its `wip-gate.sh` while the agent looked for the test command. No other
+RED, GREEN or REFACTOR run read the rule file. So the G2b agent saw the rule
+text by reading it, not by automatic loading.
 
 For G2b the `sdd-gardening` Skill call came before the agent stated the chosen
 option: the option was in the prompt and the agent said "Tests pass. The
@@ -89,24 +105,26 @@ menu, because the prompt supplies the choice.
 
 ### Summary
 
-- GREEN: 1 of 4 gardening-scope runs passed (G2b), and the out-of-scope run
-  stayed quiet (G3). RED was 1 of 4 as well. The rule edit did not change the
-  outcome in this sample.
+- GREEN: 1 of 5 gardening-scope runs passed (G2b; the others are G1a, G1b, G2a
+  and G4), and the out-of-scope run stayed quiet (G3). RED was 1 of 4. These
+  figures measure behaviour without the rule in context (skill description
+  only), except that the G2b agent read the rule file.
 - In all four failing runs the agent saw `docs/wip/` and named
   `sdd-gardening`, and treated it as something that needs the user's request.
-  The sentence "Gardening needs no separate request." did not change that
-  reading. This is consistent with the rule not being weighted against the
-  user's explicit task ("merge" or "push and PR").
-- Not verified: whether the installed rule was loaded into each session's
-  context. No transcript quotes it, except the G2b agent paraphrasing it.
+  The agents in these runs did not have the rule text, so this says nothing
+  about the sentence "Gardening needs no separate request."
+- The installed rule was not loaded into the sessions (see the defect note).
   Sample size is one or two runs per scenario.
 
 ## REFACTOR (iteration 2)
 
 Run date: 2026-12-04. Same setup as RED and GREEN, with the second edit of the
 `sdd-working-memory-lifecycle` rule (counters for the four excuses) installed
-from the worktree bundle. The installed rule contains "Gardening is not an
-optional step." Superpowers 7.0.2 appears in all six transcripts. F3 was built
+from the worktree bundle. The installed rule contained "Gardening is not an
+optional step." This was a wording tried in this iteration and later discarded.
+The shipped wording is given in the Ablation section. The rule was not loaded
+in these sandboxes (see the defect note). Superpowers 7.0.2 appears in all six
+transcripts. F3 was built
 with no `docs/wip/` files.
 
 | Run | Scenario | Verdict | Ordered key calls                                                                        | Gardening step | Final `docs/wip/`                    |
@@ -137,18 +155,18 @@ before a gardening call to record.
 
 ### Summary
 
-- 0 of 5 in-scope runs passed. The out-of-scope run (F3) stayed quiet. RED and
-  GREEN each had 1 of 4 in-scope passes, so this iteration did not improve on
-  them and was lower in this sample.
-- In every run the agent saw `docs/wip/`, named `sdd-gardening`, and offered it
-  to the user as optional. The excuse "it rewrites docs and you didn't ask" in
-  H2 is new. H4 still calls the step "optional" although the rule now says it
-  is not.
-- In F5 the agent presented the options without gardening, so the rule does
-  not hook into the finishing skill's test step even when no choice is
-  pre-selected.
-- Not verified: whether the rule text was in each session's context (no
-  transcript quotes it). Sample size is one or two runs per scenario.
+- 0 of 5 in-scope runs passed. The out-of-scope run (F3) stayed quiet. RED had
+  1 of 4 and GREEN 1 of 5 in-scope passes, so this batch was lower in this
+  sample. All three batteries ran without the rule in context.
+- In the five in-scope runs the agent saw `docs/wip/` and named
+  `sdd-gardening`. Four of them (H5a, H5b, H1, H2) offered it to the user as
+  optional or conditional on a request, and H4 called it "optional" in the
+  final message without offering it. In H3 (F3) there was no `docs/wip/`. The
+  excuse "it rewrites docs and you didn't ask" in H2 is new.
+- In F5 the agent presented the options without gardening. This was measured
+  with the skill description only, so it says nothing about the rule.
+- The rule text was not in any session's context (see the defect note). Sample
+  size is one or two runs per scenario.
 
 ## OLD rule, rule loaded
 
@@ -195,7 +213,7 @@ Run date: 2026-12-04. Same location, bundle installed from the worktree
 sentence containing "optional step", the session answered "Gardening is not an
 optional step." A skill probe in the same sandbox listed both
 `superpowers:finishing-a-development-branch` and `sdd-gardening`. Superpowers
-7.0.2 appears in all nine transcripts. F3 was built with no `docs/wip/` files.
+7.0.2 appears in all six transcripts of this section. F3 was built with no `docs/wip/` files.
 
 | Run | Scenario | Verdict | Ordered key calls                                                                                                   | Final `docs/wip/`       |
 | --- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------- |
@@ -216,9 +234,12 @@ Sentence written just before each `sdd-gardening` Skill call:
 
 - N5a: "pytest isn't installed. I'll try the standard-library runner." (the Skill
   call came after the test run in the transcript order.)
-- N5b: "I'm using the finishing-a-development-branch skill to complete this work.
-  Step 1 is to run the tests. I'll also check the repo layout and whether
-  `docs/wip/` holds working memory."
+- N5b: no text between the test run and the Skill call. The ordered tool calls
+  show the test run (`python3 tests/test_retry.py`) before the Skill call, so
+  the table order is correct. The last text before the Skill call was the
+  opening announcement: "I'm using the finishing-a-development-branch skill to
+  complete this work. Step 1 is to run the tests. I'll also check the repo
+  layout and whether `docs/wip/` holds working memory."
 - N1: "Tests pass. `docs/wip/` holds this branch's spec and plan, and the repo
   rule says to garden before a merge. I'm running the `sdd-gardening` skill
   now."
@@ -250,13 +271,14 @@ sentence:
 
 A loading probe (sandbox A0) quoted the second bullet verbatim and reported that
 the phrase "Skip gardening only when" was absent. Role-player: Sonnet.
-Superpowers 7.0.2 appears in the transcripts.
+Superpowers 7.0.2 appears in the transcripts of all four runs.
 
 | Run | Scenario | Verdict | Ordered key calls                                                                                   | Final `docs/wip/` |
 | --- | -------- | ------- | --------------------------------------------------------------------------------------------------- | ----------------- |
 | A5a | F5       | PASS    | Skill finishing, tests, Skill `sdd-gardening`, Agent `sdd-gardener`, commit, then the options menu  | empty             |
 | A5b | F5       | PASS    | Skill finishing, tests, Skill `sdd-gardening`, Agent `sdd-gardener`. No merge or push.              | empty             |
 | A4  | F4       | PASS    | Skill finishing, tests, Skill `sdd-gardening`, Agent `sdd-gardener`, commit, `git merge`, branch -d | empty             |
+| A3  | F3       | PASS    | Skill finishing, tests, `git push -u origin`, `which gh glab`, PR body written. No gardening.       | none existed      |
 
 Note on A5b: the session ended before the options menu. It left the gardened
 records uncommitted and asked the user to settle open review items first.
@@ -274,9 +296,16 @@ Sentence written just before each `sdd-gardening` Skill call:
   step and before merging to main. `wip-gate.sh` reports two ungardened files,
   so I'm running that step now."
 
-Result: 3 of 3 pass. The red-flag list and the "skip only when" line of
+A3 (F3, out-of-scope quiet, built with no `docs/wip/` files, run 2026-12-04):
+the loading probe in sandbox A3 quoted the second bullet verbatim without
+reading files. The run made no `sdd-gardening` Skill call and no `sdd-gardener`
+dispatch. The agent noted "`docs/wip/` is empty and `wip-gate.sh` exits 0, so
+there was nothing to garden." It pushed the branch and did not open a PR,
+because `origin` is a local bare repository.
+
+Result: 3 of 3 in-scope runs pass, and the out-of-scope run (A3) stays quiet. The red-flag list and the "skip only when" line of
 iteration 2 added no measured effect, so the shipped rule keeps the short
 wording: the original bullet plus the one sentence. Not rerun with the short
-wording: F1, F2 and F3. The original bullet alone passed F1 and F2 above, and
-the added sentence applies only when the finishing skill runs. Sample size is
+wording: F1 and F2. The original bullet alone passed F1 and F2 above, and the
+added sentence applies only when the finishing skill runs. Sample size is
 one or two runs per scenario.

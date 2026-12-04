@@ -1,8 +1,9 @@
 # sdd-gardening: finishing-flow scenarios
 
 These scenarios check whether gardening runs when an agent finishes a branch
-through `superpowers:finishing-a-development-branch`. The criteria are written
-before any run.
+through `superpowers:finishing-a-development-branch`. The F1 and F2 criteria
+were written before the RED runs. The F3 and F4 criteria were added before the
+GREEN runs, and the F5 criteria before the REFACTOR runs.
 
 ## Battery
 
