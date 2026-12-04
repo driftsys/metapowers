@@ -4,8 +4,8 @@
 subagent. Its initial directory does not establish which feature checkout the
 dispatcher assigned. New worktrees also need repository setup and do not carry
 ignored, untracked or uncommitted working memory. The installed Superpowers
-7.0.0 worktree skill detects package-manager setup but omits repository bootstrap
-discovery and working-memory transfer.
+7.0.0 worktree skill detects package-manager setup but omits repository
+bootstrap discovery and working-memory transfer.
 
 **Options.** Wait for an upstream Superpowers change; create a separate general
 setup skill; or extend the existing gardening dispatcher, gardener and lifecycle
@@ -15,9 +15,9 @@ rule.
 checkout and passes its absolute root; the gardener verifies it before handling
 feature material. The dispatcher follows documented repository setup and copies
 only selected missing working memory while preserving source originals and
-existing destination files. Differing copies need resolution before use.
-An upstream Superpowers improvement is separate work; this change does not
-modify the installed upstream plugin or depend on its release schedule.
+existing destination files. Differing copies need resolution before use. An
+upstream Superpowers improvement is separate work; this change does not modify
+the installed upstream plugin or depend on its release schedule.
 
 **Consequences.** Consumers receive the protection with the gardening items they
 already install, without another skill activation or plugin dependency. The

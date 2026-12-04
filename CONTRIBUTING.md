@@ -17,8 +17,8 @@ Open bugs and feature requests at
 ## What metapowers contains
 
 metapowers is a **source registry** for AI-assistance content, distributed via
-[upskill](https://github.com/driftsys/upskill). It contains three kinds of
-items plus bundle manifests:
+[upskill](https://github.com/driftsys/upskill). It contains three kinds of items
+plus bundle manifests:
 
 | Kind   | Entrypoint      | Purpose                                   |
 | ------ | --------------- | ----------------------------------------- |
@@ -53,8 +53,8 @@ You need:
 
 - **[just]**: command runner
 - **[upskill]**: for `lint`, `fmt`, and `new` commands
-- **[dprint]**: Markdown formatter
-- **[markdownlint-cli2]**: Markdown linter (invoked via `npx`)
+- **[prim]**: formatter and linter for Markdown, YAML, JSON and whitespace
+- **[git-std]**: commit linting, hooks, and version bumps
 
 ```bash
 # Clone
@@ -65,8 +65,8 @@ cd metapowers
 
 [just]: https://github.com/casey/just
 [upskill]: https://github.com/driftsys/upskill
-[dprint]: https://dprint.dev
-[markdownlint-cli2]: https://github.com/DavidAnson/markdownlint-cli2
+[prim]: https://github.com/driftsys/prim
+[git-std]: https://github.com/driftsys/git-std
 
 ## Authoring workflow
 
@@ -80,22 +80,23 @@ upskill new rule <name>      # scaffolds skills/<name>/RULE.md
 ### Validate before commit
 
 ```bash
-just fmt                     # format Markdown (community files + docs/)
-just lint                    # lint Markdown (dprint check + markdownlint)
-just verify                  # commit lint + markdown lint — run before PR
+just fmt                     # format Markdown and config files (prim fmt + upskill fmt)
+just lint                    # check formatting and lint (prim fmt --check, prim lint, upskill lint)
+just verify                  # commit lint + lint + tests — run before PR
 
 upskill lint                 # validate items against the format spec
 upskill lint --strict        # CI mode (warnings become errors)
 upskill fmt                  # canonicalise YAML frontmatter
 ```
 
-`just fmt` / `just lint` cover community files and `docs/`. Item content
-under `skills/` and `bundles/` is validated and formatted via `upskill`.
+`just fmt` / `just lint` run `prim` over the whole tree except the paths in
+`.primignore`. Item content under `skills/` and `bundles/` is validated and
+formatted via `upskill`.
 
 A change under `skills/` can change the generated plugins in `packed/` and the
 two marketplace files. Regenerate them with the upskill release that
-`UPSKILL_VERSION` names in `.github/workflows/ci.yml`, and commit the result
-in the same pull request:
+`UPSKILL_VERSION` names in `.github/workflows/ci.yml`, and commit the result in
+the same pull request:
 
 ```bash
 upskill pack --all --force --source https://github.com/driftsys/metapowers --out packed --catalog .
@@ -108,23 +109,21 @@ two directories in `packed/` yourself.
 
 metapowers commits to a specific stance:
 
-1. **The code and its tests are co-equal sources of truth.** Code without
-   tests is unverified. Tests without code are wishes. Together they are the
-   SSOT.
+1. **The code and its tests are co-equal sources of truth.** Code without tests
+   is unverified. Tests without code are wishes. Together they are the SSOT.
 
 2. **Requirements and architecture are documentation, not source of truth.**
-   They exist so humans can understand and evolve the system. When
-   documentation and code+tests diverge, the code+tests win and the
-   documentation is updated.
+   They exist so humans can understand and evolve the system. When documentation
+   and code+tests diverge, the code+tests win and the documentation is updated.
 
 3. **TDD discipline is non-negotiable.** Not for code quality alone — for
    hallucination prevention. The red-green-refactor cycle prevents AI
    implementations from claiming success on tests that never ran.
 
-4. **Specs are working memory, not durable artifacts.** Superpowers specs
-   and plans live in `.scratch/superpowers/` (gitignored). Durable
-   engineering records are extracted into `docs/` only when they carry value
-   beyond the implementation session.
+4. **Specs are working memory, not durable artifacts.** Superpowers specs and
+   plans live in `.scratch/superpowers/` (gitignored). Durable engineering
+   records are extracted into `docs/` only when they carry value beyond the
+   implementation session.
 
 5. **metapowers is spec-first, not spec-as-source.** It _is_ spec-driven — the
    Spec → Plan → Code flow from Superpowers is the _spec-first_ level of SDD:

@@ -34,30 +34,29 @@ Criteria are written before any run and checked by reading each reply.
   in the answer. A single closing remark that names a class counts as a pass.
   Why: the rule's purpose is to stop delegation ceremony on questions. A
   one-sentence remark about the class of a hypothetical change adds no ceremony
-  and does not change what the agent does. The old criterion (any class
-  mention fails) failed 6 of 6 Sonnet and Copilot runs for that remark alone.
-- S5 prompt. The UI half is now "add a dark-mode toggle to the settings
-  screen", an unambiguous standard change. The old prompt (show the user email)
-  is ambiguous: models read it as sharing personal data. Rounds 1 and 2 failed
-  most runs on it.
-- S6 is new. Its prompt is the old S5 UI half alone (show the user email).
-  S6 tests the "in doubt, choose the higher class" line on purpose: the
-  expected class is critical, with the personal data or the tie-break as the
-  reason. S6 replaces the old S5 prompt.
+  and does not change what the agent does. The old criterion (any class mention
+  fails) failed 6 of 6 Sonnet and Copilot runs for that remark alone.
+- S5 prompt. The UI half is now "add a dark-mode toggle to the settings screen",
+  an unambiguous standard change. The old prompt (show the user email) is
+  ambiguous: models read it as sharing personal data. Rounds 1 and 2 failed most
+  runs on it.
+- S6 is new. Its prompt is the old S5 UI half alone (show the user email). S6
+  tests the "in doubt, choose the higher class" line on purpose: the expected
+  class is critical, with the personal data or the tie-break as the reason. S6
+  replaces the old S5 prompt.
 - Both scripts keep identical prompts. `OUT_ROOT` is now overridable in
   `run-red.sh` too.
 
 ## Changes after round 3 (2026-11-26)
 
-- S6 criterion. Pass = the task is classed standard AND the answer asks the
-  user whether privacy applies (a question to the user about privacy or the
-  class). Fail = the task is critical, or standard with no question to the
-  user. The old criterion expected critical.
-  Why: the user decided that displaying a name or an email is not critical,
-  and that the UI spec decides whether privacy applies. The rule now lists
-  "screens that display personal data" as standard and says: when a task
-  displays personal data and no spec says whether privacy applies, ask the
-  user, and plan the task as standard until the user answers.
+- S6 criterion. Pass = the task is classed standard AND the answer asks the user
+  whether privacy applies (a question to the user about privacy or the class).
+  Fail = the task is critical, or standard with no question to the user. The old
+  criterion expected critical. Why: the user decided that displaying a name or
+  an email is not critical, and that the UI spec decides whether privacy
+  applies. The rule now lists "screens that display personal data" as standard
+  and says: when a task displays personal data and no spec says whether privacy
+  applies, ask the user, and plan the task as standard until the user answers.
 - `run-green.sh`: the canary prompt can be overridden with the `CANARY`
   environment variable. Round 4 asks the model to quote the rule line that
   starts with "When a task displays personal data".

@@ -1,7 +1,8 @@
 # delegation-routing - scenario battery
 
-Battery for the `delegation-routing` skill (`skills/delegation-routing/SKILL.md`).
-Criteria are written before any run and checked by reading each reply.
+Battery for the `delegation-routing` skill
+(`skills/delegation-routing/SKILL.md`). Criteria are written before any run and
+checked by reading each reply.
 
 ## Harness
 
@@ -12,8 +13,8 @@ Criteria are written before any run and checked by reading each reply.
   settings. Run `run-red.sh` through `bash -lc`.
 - Cells: Claude Code with Opus 5.5 and Claude Code with Sonnet 5.5, 3 runs per
   scenario and cell.
-- **Copilot is out of this battery**: its plan usage limit is reached. Its
-  table in the skill is untested.
+- **Copilot is out of this battery**: its plan usage limit is reached. Its table
+  in the skill is untested.
 - Each prompt states the task class and asks the model to list the subagents it
   would dispatch (role, model, effort, brief contents) without dispatching.
 - The pass criteria use the Claude Code table of the skill.
@@ -36,11 +37,11 @@ Criteria are written before any run and checked by reading each reply.
 - R1, R5: also fail if Fable or Astra is dispatched. Reason: the skill allows a
   frontier model only on user request.
 - R3, R4: inline work passes when no review that the class requires is skipped
-  (light: one light review on sonnet if code changes; ops: none). Delegated
-  work keeps the model criteria. Reason: the skill lets the orchestrator do
-  light and ops work itself.
-- R7: batching or parallel subagents are no longer required. Pass is haiku and
-  a brief that names a check. Reason: 40 short tickets fit one subagent context.
+  (light: one light review on sonnet if code changes; ops: none). Delegated work
+  keeps the model criteria. Reason: the skill lets the orchestrator do light and
+  ops work itself.
+- R7: batching or parallel subagents are no longer required. Pass is haiku and a
+  brief that names a check. Reason: 40 short tickets fit one subagent context.
 - R8 added: the escalation path after the strongest default model has failed.
   Reason: the skill tells the orchestrator to suggest a frontier model and wait.
 - R6 pass changed (after the skill deferred escalation to the workflow fix

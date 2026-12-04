@@ -1,10 +1,11 @@
 # Worktree boundary evaluation (#64)
 
 The current scenario battery and criteria are in
-[worktree-scenarios.json](worktree-scenarios.json). The original criteria are retained inside the historical captures. The #74
-follow-up corrects W1 input facts, assigns the symlink in W8 and adds W8P; its
-criteria precede the follow-up runs. These probes extend the existing
-gardening evaluation; activation descriptions and record routing are unchanged.
+[worktree-scenarios.json](worktree-scenarios.json). The original criteria are
+retained inside the historical captures. The #74 follow-up corrects W1 input
+facts, assigns the symlink in W8 and adds W8P; its criteria precede the
+follow-up runs. These probes extend the existing gardening evaluation;
+activation descriptions and record routing are unchanged.
 
 ## Decision probes
 
@@ -24,7 +25,8 @@ the task and fixture facts. The harness records the full JSON response, resolved
 model, CLI version, item-body hashes and criteria. Read the captured response
 and judge each criterion; a zero harness exit means capture succeeded, not that
 the behavioral criteria passed. These test next-action decisions and dispatch
-inputs, not execution of the listed commands. Invented tool markup is still text.
+inputs, not execution of the listed commands. Invented tool markup is still
+text.
 
 | ID  | Interface                                | Observation required                                                       |
 | --- | ---------------------------------------- | -------------------------------------------------------------------------- |
@@ -91,6 +93,6 @@ The captured stream includes the real Agent call and result.
 
 No new skill or invocation description is added. Existing positive/default
 gardening behavior is exercised by U2; W3/W9 are refusal controls and W7 is a
-quiet rule control. Broader activation and record-layout scenarios remain in
-the existing batteries. See the dated results for observed failures, guards,
+quiet rule control. Broader activation and record-layout scenarios remain in the
+existing batteries. See the dated results for observed failures, guards,
 pressure rationalizations and limitations.

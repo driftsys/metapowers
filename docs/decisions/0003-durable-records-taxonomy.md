@@ -5,9 +5,11 @@ homes must be unambiguous, and a reader must never mistake binding guidance for
 background. Code and lasting documents also need stable reference targets before
 working memory is archived.
 
-**Options.** A concern-first top-level layout (`requirements/ architecture/
-verification/`); a 3-bucket `spec/ decisions/ design/`; a by-artifact taxonomy
-that separates normative decisions from informative notes.
+**Options.** A concern-first top-level layout
+(`requirements/ architecture/
+verification/`); a 3-bucket
+`spec/ decisions/ design/`; a by-artifact taxonomy that separates normative
+decisions from informative notes.
 
 **Decision.** Use four artifact homes: `docs/specification/` (requirements),
 `docs/design/` (architecture — interfaces and components), `docs/decisions/`
@@ -32,7 +34,8 @@ archive citations remain untouched.
 keeps "binding" legible by location alone; aligns the technote with AGENTS.md.
 Bad — renames the technote's earlier `spec/` and `design/` buckets, so existing
 references must be updated. Early records also need explicit implementation
-status and final reconciliation so proposed behavior is not presented as shipped.
+status and final reconciliation so proposed behavior is not presented as
+shipped.
 
 Supersedes: the working-memory-lifecycle technote's `spec/ decisions/ design/`
 layout. Related: [AD-0001](0001-working-memory-location-and-mode.md)

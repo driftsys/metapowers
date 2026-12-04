@@ -10,7 +10,8 @@ Claude Code, GitHub Copilot, and opencode.
 
 metapowers has no runtime of its own. It is content that upskill installs into
 consuming repositories. This repo holds canonical SSOT (single source of truth)
-items in the [portable format](https://github.com/driftsys/upskill/blob/main/docs/format-spec.md);
+items in the
+[portable format](https://github.com/driftsys/upskill/blob/main/docs/format-spec.md);
 per-client outputs are generated at install time.
 
 metapowers extends [Superpowers](https://github.com/obra/superpowers) by adding
@@ -32,8 +33,8 @@ align with them.
    Never the reverse.
 
 3. **TDD discipline is non-negotiable.** Not for code quality alone — for
-   hallucination prevention. The red-green-refactor cycle (write failing test
-   → verify it fails → implement → verify it passes) prevents AI implementations
+   hallucination prevention. The red-green-refactor cycle (write failing test →
+   verify it fails → implement → verify it passes) prevents AI implementations
    from claiming success on tests that never ran. This is the single most
    important property metapowers preserves from Superpowers.
 
@@ -52,8 +53,8 @@ align with them.
    The framing line is: _"Tests are the spec. Code is the implementation.
    Documentation describes both."_
 
-If you find yourself writing content that suggests specs are authoritative,
-that documentation drives implementation, or that markdown design docs are
+If you find yourself writing content that suggests specs are authoritative, that
+documentation drives implementation, or that markdown design docs are
 contractual — stop. Those framings belong to other methodologies, not this one.
 
 ## Repository layout
@@ -75,16 +76,18 @@ metapowers/
 directories (kind determined by entrypoint filename: `SKILL.md`, `RULE.md`, or
 `AGENT.md`). Bundle manifests are flat `*.bundle.yaml` files alongside item
 directories. Tracked upstream: a future upskill release may allow separating
-bundles into a sibling `bundles/` directory ([upskill#161](https://github.com/driftsys/upskill/issues/161)).
+bundles into a sibling `bundles/` directory
+([upskill#161](https://github.com/driftsys/upskill/issues/161)).
 
-**Evals and tests live under `tests/`, never inside `skills/`.** `skills/` is the
-distributable prod SSOT that upskill scans and renders to consumers — eval
+**Evals and tests live under `tests/`, never inside `skills/`.** `skills/` is
+the distributable prod SSOT that upskill scans and renders to consumers — eval
 scaffolding (scenario batteries, fixtures, results) does not belong in the
-distribution registry. Put behavioural evals in `tests/spec/<name>/` and
-install round-trip tests in `tests/e2e/`. This overrides the upstream
+distribution registry. Put behavioural evals in `tests/spec/<name>/` and install
+round-trip tests in `tests/e2e/`. This overrides the upstream
 `evaluating-prompts` default of co-locating an `eval/` directory next to the
-skill. Note: markdown under `tests/` is formatted by `dprint` (its glob is
-recursive), unlike `skills/**`, which is excluded — run `just fmt` after editing.
+skill. Note: markdown under `tests/` is formatted by `prim` (it formats the
+whole tree except the paths in `.primignore`), unlike `skills/**`, which is
+excluded — run `just fmt` after editing.
 
 ## Conventions metapowers establishes in consuming repos
 
@@ -103,8 +106,9 @@ docs/
 Naming rules:
 
 - **Decision records** (`docs/decisions/`): one decision per file, zero-padded
-  four-digit numbering with a hyphenated slug (`0001-working-memory-location.md`),
-  MADR-minimal; in-doc id `AD-NNNN` for greppable cross-reference.
+  four-digit numbering with a hyphenated slug
+  (`0001-working-memory-location.md`), MADR-minimal; in-doc id `AD-NNNN` for
+  greppable cross-reference.
 - **Technotes** (`docs/technotes/`): slug only (`working-memory-lifecycle.md`);
   informative, non-binding.
 - **Specifications** (`docs/specification/`): requirements with stable flat
@@ -123,9 +127,9 @@ bare-slug decision records with no `AD-` id, or dated files in a flat
 ## Commands
 
 ```bash
-just fmt                     # format Markdown (dprint + markdownlint --fix)
-just lint                    # lint Markdown (dprint check + markdownlint)
-just verify                  # commit lint + markdown lint — run before PR
+just fmt                     # format Markdown and config files (prim fmt + upskill fmt)
+just lint                    # check formatting and lint (prim fmt --check, prim lint, upskill lint)
+just verify                  # commit lint + lint + tests — run before PR
 
 upskill new skill <name>     # scaffold skills/<name>/SKILL.md
 upskill new rule <name>      # scaffold skills/<name>/RULE.md
@@ -134,9 +138,9 @@ upskill lint --strict        # CI mode
 upskill fmt                  # canonicalise YAML frontmatter
 ```
 
-`just fmt` / `just lint` cover community files and `docs/`. Item content under
-`skills/` and `bundles/` is validated and formatted via `upskill lint` and
-`upskill fmt`.
+`just fmt` / `just lint` run `prim` over the whole tree except the paths in
+`.primignore`. Item content under `skills/` and `bundles/` is validated and
+formatted via `upskill lint` and `upskill fmt`.
 
 ## Workflow
 
@@ -148,26 +152,26 @@ review flow.
 - **Start from the issue.** Read the acceptance criteria, propose an approach,
   and wait for approval before authoring content.
 - **One item per directory.** Each skill or rule gets its own directory under
-  `skills/`. Do not bundle multiple items into one directory unless they share
-  a name and represent a tightly-coupled set (see format spec §2.1).
-- **Validate before commit.** Run `upskill lint --strict` and `dprint check`
-  before submitting a PR. Generated content must pass both.
-- **Single PR = item + examples + docs.** Every pull request ships the
-  authored item, any supporting examples, and updated documentation together.
+  `skills/`. Do not bundle multiple items into one directory unless they share a
+  name and represent a tightly-coupled set (see format spec §2.1).
+- **Validate before commit.** Run `upskill lint --strict`, `prim fmt --check`
+  and `prim lint` before submitting a PR. Generated content must pass all three.
+- **Single PR = item + examples + docs.** Every pull request ships the authored
+  item, any supporting examples, and updated documentation together.
 - **Commits.** Use Conventional Commits — `feat`, `fix`, `refactor`, `docs`,
   `chore`. Imperative mood. One commit per PR.
 
 ## When authoring rules, skills, and agents
 
-- **Rules** (`RULE.md`) constrain behaviour. Always-loaded standing
-  instructions — what to always do or never do across an entire session.
-- **Skills** (`SKILL.md`) teach a procedure. On-demand step-by-step content
-  the main agent runs inline when its triggering condition fires.
-- **Agents** (`AGENT.md`) are specialists. Standalone subagents the main
-  agent dispatches to — define their tool surface, scope, and return contract.
+- **Rules** (`RULE.md`) constrain behaviour. Always-loaded standing instructions
+  — what to always do or never do across an entire session.
+- **Skills** (`SKILL.md`) teach a procedure. On-demand step-by-step content the
+  main agent runs inline when its triggering condition fires.
+- **Agents** (`AGENT.md`) are specialists. Standalone subagents the main agent
+  dispatches to — define their tool surface, scope, and return contract.
 
-For each topic, ask whether it warrants the **rule / skill / agent triple**.
-Not every topic needs all three.
+For each topic, ask whether it warrants the **rule / skill / agent triple**. Not
+every topic needs all three.
 
 Use the meta-skills — don't freestyle:
 
@@ -179,14 +183,14 @@ Use the meta-skills — don't freestyle:
   follow the SKILL.md template; RED-GREEN-REFACTOR is mandatory.
 - `superpowers:writing-subagents` for `AGENT.md`.
 
-PR descriptions explain the **concern** the item addresses — the problem,
-the trigger, the failure mode — not just what the item contains.
+PR descriptions explain the **concern** the item addresses — the problem, the
+trigger, the failure mode — not just what the item contains.
 
 Validate with `upskill lint --strict` and `upskill fmt` before commit.
 
-Use the philosophy section above as the litmus test. If any item treats
-markdown specs as authoritative, or bypasses TDD discipline, it does not
-belong in metapowers.
+Use the philosophy section above as the litmus test. If any item treats markdown
+specs as authoritative, or bypasses TDD discipline, it does not belong in
+metapowers.
 
 <!-- git-std:bootstrap -->
 

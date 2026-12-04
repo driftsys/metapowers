@@ -1,14 +1,15 @@
 # tech-diagramming-d2 — layout-quality eval
 
-Verifies the **Layout quality** guidance in `skills/tech-diagramming-d2/SKILL.md`:
-direction-by-topology + grid-packing parallel nodes, and the measured
-render-check. Renderer: `d2 0.7.1` (elk). No vision, no network.
+Verifies the **Layout quality** guidance in
+`skills/tech-diagramming-d2/SKILL.md`: direction-by-topology + grid-packing
+parallel nodes, and the measured render-check. Renderer: `d2 0.7.1` (elk). No
+vision, no network.
 
 ## Deterministic check (the grid lever)
 
-`check-aspect.sh` renders a `.d2` with elk and prints the root-viewBox long/short
-ratio (exit 0 iff `≤ 2.5`). The binding assertion is **relative**: grid-packing a
-parallel set reduces the ratio.
+`check-aspect.sh` renders a `.d2` with elk and prints the root-viewBox
+long/short ratio (exit 0 iff `≤ 2.5`). The binding assertion is **relative**:
+grid-packing a parallel set reduces the ratio.
 
 ```bash
 DIR=tests/spec/tech-diagramming-d2
@@ -20,18 +21,19 @@ awk -v n="$n" -v t="$t" 'BEGIN{ exit !(t < n) }'             # PASS: tuned < nai
 
 ## Behavioural scenarios (RED→GREEN, subagent)
 
-Harness matches `tests/evals/tech-diagramming.md`: a fresh subagent runs the task
-**without** the skill (RED), then **with** `skills/tech-diagramming-d2/SKILL.md`
-read from disk (GREEN). Pass criteria are fixed before the run.
+Harness matches `tests/evals/tech-diagramming.md`: a fresh subagent runs the
+task **without** the skill (RED), then **with**
+`skills/tech-diagramming-d2/SKILL.md` read from disk (GREEN). Pass criteria are
+fixed before the run.
 
 ### L1 — flat parallel set
 
 Prompt: "Draw a D2 diagram: a load balancer fanning out to 12 stateless
 services."
 
-PASS (GREEN): the parallel siblings are packed with a grid (`grid-columns` **or**
-`grid-rows` — one is sufficient) so they form a block, not a single file; a
-`*.d2` + clean `*.svg` pair is produced; the render is `band=IN`. (The
+PASS (GREEN): the parallel siblings are packed with a grid (`grid-columns`
+**or** `grid-rows` — one is sufficient) so they form a block, not a single file;
+a `*.d2` + clean `*.svg` pair is produced; the render is `band=IN`. (The
 ratio-vs-ungridded comparison is covered by the deterministic check above; the
 behavioural run is judged on whether the agent reaches for a grid at all.)
 

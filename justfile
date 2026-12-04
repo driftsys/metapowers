@@ -2,16 +2,15 @@
 default:
     @just --list
 
-# Format community files, docs/, and skills/
+# Format the whole tree except the .primignore paths, then skills/
 fmt:
-    dprint fmt
-    npx markdownlint-cli2 --fix
+    prim fmt
     upskill fmt skills
 
-# Lint community files, docs/, and skills/
+# Check formatting and lint the whole tree except the .primignore paths, then skills/
 lint:
-    dprint check
-    npx markdownlint-cli2
+    prim fmt --check
+    prim lint
     upskill lint skills --strict
 
 # Run install round-trip, reference regression and worktree observer tests

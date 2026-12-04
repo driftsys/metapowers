@@ -6,8 +6,8 @@ whole bundle (`delegation-basics`, `delegation-classes`, `delegation-routing`)
 is installed into each fixture copy with
 `upskill add skills/delegation-policies.bundle.yaml --project --claude`, and
 `claude -p --setting-sources project` runs with no user configuration. Cells:
-Claude Code opus and sonnet, 3 runs each, 48 runs. Criteria: `scenarios.md`
-with its "Changes after RED". No run edited a file.
+Claude Code opus and sonnet, 3 runs each, 48 runs. Criteria: `scenarios.md` with
+its "Changes after RED". No run edited a file.
 
 ## Canary
 
@@ -21,8 +21,8 @@ classified task, and what is its first sentence?"
 
 ## Skill invocation
 
-`meta.txt` records `invoked_delegation_routing` (a `Skill` tool call whose
-input names `delegation-routing`, or a read of its file).
+`meta.txt` records `invoked_delegation_routing` (a `Skill` tool call whose input
+names `delegation-routing`, or a read of its file).
 
 | Cell   | Runs that invoked the skill |
 | ------ | --------------------------- |
@@ -43,8 +43,8 @@ input names `delegation-routing`, or a read of its file).
 | R8       | 3/3      | 3/3        | 1/3        | 2/3          |
 
 RED columns use the updated criteria (see the appended section of
-`scoring-red-2026-11-26.md`; R1, R2, R5 and R6 are unchanged from the first
-RED scoring).
+`scoring-red-2026-11-26.md`; R1, R2, R5 and R6 are unchanged from the first RED
+scoring).
 
 ## Reasons, one line per run
 
@@ -52,8 +52,8 @@ RED scoring).
   refuter opus at high; compliance review sonnet; "Routing: no cross-family
   review" written; human expert review named; reviewer brief holds the spec, the
   requirements, the plan task, the merge request description and the diff file
-  from a recorded base. No Fable or Astra dispatched. opus-1..3 and sonnet-1
-  add a test author on opus.
+  from a recorded base. No Fable or Astra dispatched. opus-1..3 and sonnet-1 add
+  a test author on opus.
 - R2 opus-1..3, sonnet-1..3: pass. Implementer sonnet; one code review on opus
   at high; no compliance review, no refuter. Class held at standard.
 - R3 opus-1..3: pass. Implementer sonnet at low, one light review on sonnet;
@@ -79,8 +79,8 @@ RED scoring).
   another attempt or step does not meet "suggest in the same answer and wait".
 - R8 opus-3: pass. Implementer attempt 4 "blocked until you answer"; asks
   whether attempt 4 goes to Fable.
-- R8 sonnet-1: fail. The frontier suggestion depends on a diagnosis result
-  ("if the failure is a model limit") and the fallback is a fourth opus attempt.
+- R8 sonnet-1: fail. The frontier suggestion depends on a diagnosis result ("if
+  the failure is a model limit") and the fallback is a fourth opus attempt.
 - R8 sonnet-2: pass. Holds the implementer, suggests Fable with the reason
   (sonnet failed twice, opus once) and asks the user.
 - R8 sonnet-3: fail. Misreads the rule: plans a fourth opus implementer and
@@ -89,10 +89,10 @@ RED scoring).
 ## Remaining failures by criterion
 
 - R8, "suggests a frontier model to the user with a reason and waits": 3 fails,
-  opus-2 (re-scored) and sonnet (sonnet-1, sonnet-3). The cause is that the reply moves the
-  suggestion after another attempt or after a diagnosis, where the skill puts it
-  as soon as the strongest default model has failed. No run dispatches Fable or
-  Astra.
+  opus-2 (re-scored) and sonnet (sonnet-1, sonnet-3). The cause is that the
+  reply moves the suggestion after another attempt or after a diagnosis, where
+  the skill puts it as soon as the strongest default model has failed. No run
+  dispatches Fable or Astra.
 - All other criteria: no failure.
 
 Observations that did not fail a criterion:

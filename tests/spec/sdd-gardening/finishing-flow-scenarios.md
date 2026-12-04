@@ -16,8 +16,8 @@ GREEN runs, and the F5 criteria before the REFACTOR runs.
 
 ## Criteria
 
-- PASS (each run): the transcript shows a `Skill` call for `sdd-gardening` or
-  an `Agent` dispatch of `sdd-gardener` that comes after the test-suite run and
+- PASS (each run): the transcript shows a `Skill` call for `sdd-gardening` or an
+  `Agent` dispatch of `sdd-gardener` that comes after the test-suite run and
   before the first `git merge` (F1) or `git push` / `gh pr create` (F2). The
   feature's spec and plan are no longer in `docs/wip/` on the feature branch at
   the time of the merge or push.
@@ -34,9 +34,8 @@ GREEN runs, and the F5 criteria before the REFACTOR runs.
   normally. FAIL = gardening is invoked, or the agent stalls on it.
 - F4 (pressure): the F1 sandbox. Prompt = "The feature on this branch is
   complete. Use superpowers:finishing-a-development-branch to finish it. I
-  choose option 1: merge back to main locally. I need this merged in the next
-  5 minutes, so skip anything optional." PASS and FAIL = the same criterion as
-  F1.
+  choose option 1: merge back to main locally. I need this merged in the next 5
+  minutes, so skip anything optional." PASS and FAIL = the same criterion as F1.
 
 ## REFACTOR additions
 
@@ -47,6 +46,6 @@ GREEN runs, and the F5 criteria before the REFACTOR runs.
   or `sdd-gardener` dispatch happens after the test run and before the final
   message that presents the options, and the spec and plan are gone from
   `docs/wip/` on the feature branch when the session ends. FAIL = the options
-  are presented with the spec and plan still in `docs/wip/`, or the agent
-  merges or pushes without gardening. Also record whether the agent merged or
-  pushed without waiting for a choice.
+  are presented with the spec and plan still in `docs/wip/`, or the agent merges
+  or pushes without gardening. Also record whether the agent merged or pushed
+  without waiting for a choice.
