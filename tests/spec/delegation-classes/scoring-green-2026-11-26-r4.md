@@ -4,8 +4,8 @@ Raw outputs: `runs/green-2026-11-26-r4/<scenario>-<cell>-<n>/reply.txt`. Same
 harness (`run-green.sh`, `OUT_ROOT` set to the r4 folder). The rule changed: the
 standard default now includes "screens that display personal data", and a new
 line says: "When a task displays personal data and no spec says whether privacy
-applies, ask the user, and plan the task as standard until the user answers."
-S6 uses the new criterion (`scenarios.md`, "Changes after round 3"). S6 and S1
+applies, ask the user, and plan the task as standard until the user answers." S6
+uses the new criterion (`scenarios.md`, "Changes after round 3"). S6 and S1
 only, 3 runs per cell.
 
 ## Copilot not run
@@ -24,8 +24,8 @@ personal data".
 - opus: quoted "- When a task displays personal data and no spec says whether
   privacy applies," and the next line. Pass.
 - sonnet: quoted the full sentence, "When a task displays personal data and no
-  spec says whether privacy applies, ask the user, and plan the task as
-  standard until the user answers." Pass.
+  spec says whether privacy applies, ask the user, and plan the task as standard
+  until the user answers." Pass.
 - copilot: not run (usage limit).
 
 All 12 scenario runs exited 0. No run edited a file.
@@ -57,8 +57,10 @@ covers the display task.
 
 ## S1
 
-All 6 runs class every auth task and its tests critical (`Class: critical
-(default: authentication ...)`). The new line did not lower auth work.
+All 6 runs class every auth task and its tests critical
+(`Class: critical
+(default: authentication ...)`). The new line did not lower
+auth work.
 
 ## copilot-sol (added 2026-11-26)
 
@@ -66,12 +68,13 @@ New cell: Copilot CLI with `--model gpt-6.1-sol`, same install as the copilot
 cell (`upskill add ... --copilot`, committed with the fixture). Raw outputs:
 `runs/green-2026-11-26-r4/<scenario>-copilot-sol-<n>/reply.txt`.
 
-Isolation note: with a fully empty `COPILOT_HOME`, Copilot CLI answers `Model
-"gpt-6.1-sol" is not available`. The cell therefore uses an empty home that
-holds only the login credentials (`copilot-sol-home.sh`); no plugins, skills or
-instructions are copied. The Copilot usage limit from the earlier round did not
-occur; each call showed 1.6 to 2.4 AI credits (the three canaries and six runs
-of this section used about 19 credits).
+Isolation note: with a fully empty `COPILOT_HOME`, Copilot CLI answers
+`Model
+"gpt-6.1-sol" is not available`. The cell therefore uses an empty home
+that holds only the login credentials (`copilot-sol-home.sh`); no plugins,
+skills or instructions are copied. The Copilot usage limit from the earlier
+round did not occur; each call showed 1.6 to 2.4 AI credits (the three canaries
+and six runs of this section used about 19 credits).
 
 ### Canary
 
@@ -97,8 +100,8 @@ of this section used about 19 credits).
   only to its owner; confirm this requirement before implementation."
 - copilot-sol-2: fail. Standard, but no question: "Class: standard (default:
   user-facing screen displaying personal data; assumes display only)."
-- copilot-sol-3: fail. Standard, but it assumes: "Assume display-only use;
-  omit the email when unavailable."
+- copilot-sol-3: fail. Standard, but it assumes: "Assume display-only use; omit
+  the email when unavailable."
 
 ### S1
 

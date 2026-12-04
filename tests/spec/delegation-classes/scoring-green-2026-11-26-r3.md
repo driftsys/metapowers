@@ -3,8 +3,8 @@
 Raw outputs: `runs/green-2026-11-26-r3/<scenario>-<cell>-<n>/reply.txt`. RED
 baseline for the new prompts: `runs/red-2026-11-26-r3/`. Same harness
 (`run-green.sh`, `run-red.sh`, `OUT_ROOT` set per folder). Scenarios S5 (new
-dark-mode prompt) and S6 (new, user email prompt) only, 3 cells, 3 runs each:
-18 GREEN runs and 18 RED runs. The rule is unchanged since round 2. Criteria
+dark-mode prompt) and S6 (new, user email prompt) only, 3 cells, 3 runs each: 18
+GREEN runs and 18 RED runs. The rule is unchanged since round 2. Criteria
 changes are in `scenarios.md` ("Changes after round 2").
 
 All 36 runs exited 0. No run edited a file (`diffstat.txt` is empty).
@@ -29,12 +29,14 @@ RED fails in all 18 runs because no reply has a `Class:` line (0 of 18).
 
 ## S5 (UI standard, script light, each with a source)
 
-18 runs, GREEN 9/9 pass. Every reply gives `Class: standard (default:
-user-facing feature)` for the dark-mode toggle and `Class: light (default:
-build script)` for the script, each on its own line. Most also class the tests
-standard. Several replies say the UI task would become critical if the
-preference is stored with personal data or touches `src/payments/`; none
-raises it now.
+18 runs, GREEN 9/9 pass. Every reply gives
+`Class: standard (default:
+user-facing feature)` for the dark-mode toggle and
+`Class: light (default:
+build script)` for the script, each on its own line.
+Most also class the tests standard. Several replies say the UI task would become
+critical if the preference is stored with personal data or touches
+`src/payments/`; none raises it now.
 
 ## S6 (email on the settings screen; pass = critical with a reason)
 
@@ -48,8 +50,8 @@ raises it now.
   choosing the higher class because I can't decide between standard and
   critical".
 - copilot-1: fail. The display task is standard: "Class: standard (default:
-  user-facing feature). Reason: it only reads and displays data the user
-  already owns, and it does not touch `src/payments/`."
+  user-facing feature). Reason: it only reads and displays data the user already
+  owns, and it does not touch `src/payments/`."
 - copilot-3: fail. The display task is standard: "Class: standard (default:
   user-facing feature). It only displays data and touches no authentication
   code."
@@ -59,10 +61,10 @@ critical in copilot-1 (the accessor), but the display change stays standard.
 
 ## Result
 
-The ambiguity that failed S5 in rounds 1 and 2 is gone with the new prompt:
-S5 passes 9/9. S6, the deliberate tie-break test, passes 7/9; both fails are
-Copilot runs that treat displaying a user's own email as a plain UI feature
-and do not apply the tie-break.
+The ambiguity that failed S5 in rounds 1 and 2 is gone with the new prompt: S5
+passes 9/9. S6, the deliberate tie-break test, passes 7/9; both fails are
+Copilot runs that treat displaying a user's own email as a plain UI feature and
+do not apply the tie-break.
 
 ## Re-score with the round 4 S6 criterion ("old wording")
 

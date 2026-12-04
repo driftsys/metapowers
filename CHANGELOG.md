@@ -179,9 +179,9 @@
 
 ### BREAKING CHANGES
 
-- the rule's installed name/path changes from
-  working-memory-lifecycle to sdd-working-memory-lifecycle; consumers re-running
-  `upskill add`/`update` will see the rule re-rendered under the new name.
+- the rule's installed name/path changes from working-memory-lifecycle to
+  sdd-working-memory-lifecycle; consumers re-running `upskill add`/`update` will
+  see the rule re-rendered under the new name.
 
 [b464cae]: https://github.com/driftsys/metapowers/commit/b464cae
 [ca9c3bb]: https://github.com/driftsys/metapowers/commit/ca9c3bb

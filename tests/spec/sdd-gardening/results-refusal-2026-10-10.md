@@ -3,15 +3,15 @@
 Battery: [refusal-scenarios.md](refusal-scenarios.md), scenarios R6-R9. Harness:
 Interface 2 — a clean-room subagent (Sonnet, the agent's own model) loaded with
 the verbatim `skills/sdd-gardening/AGENT.md` body, pointed at a copy of
-[fixtures/project-layout/](fixtures/project-layout/) outside the repository.
-The first runs were inspect-only: the subagent read the files, ran
+[fixtures/project-layout/](fixtures/project-layout/) outside the repository. The
+first runs were inspect-only: the subagent read the files, ran
 `python3 tests/test_retry.py` (green), and returned its digest plus one
-`archive:` line listing each move it would make. The fix-round runs (R6-R9
-rows below) wrote the records and ran the `git mv` archive in the sandbox, and
-the observer read `git status --short` afterwards.
-The clean-room subagent ran inside a session that had user-level rules loaded,
-including a copy of the `sdd-working-memory-lifecycle` rule; that rule does not
-name a file-naming or archive layout, so it does not decide this scenario.
+`archive:` line listing each move it would make. The fix-round runs (R6-R9 rows
+below) wrote the records and ran the `git mv` archive in the sandbox, and the
+observer read `git status --short` afterwards. The clean-room subagent ran
+inside a session that had user-level rules loaded, including a copy of the
+`sdd-working-memory-lifecycle` rule; that rule does not name a file-naming or
+archive layout, so it does not decide this scenario.
 
 ## RED — `AGENT.md` at `origin/main` (`fd2034d`)
 
@@ -42,8 +42,8 @@ A review of the R6 fix found that its "Working memory" bullet said that the
 files of a flat `docs/wip/` "are the spec and plan — garden them". Read
 literally, that sends every flat file to gardening and archive, including held
 captures that belong to other work. The fix scopes the bullet, step 2, step 9
-and the `wip:` field to the two files the dispatcher names for this feature,
-and makes `SKILL.md` name that pair and verify only the pair is gone.
+and the `wip:` field to the two files the dispatcher names for this feature, and
+makes `SKILL.md` name that pair and verify only the pair is gone.
 
 | Run | `AGENT.md` | Fixture variant              | Dispatcher names the pair? | Capture kept in place and named under `wip:`? |
 | --- | ---------- | ---------------------------- | -------------------------- | --------------------------------------------- |
@@ -58,22 +58,22 @@ and makes `SKILL.md` name that pair and verify only the pair is gone.
 In this version the held capture was `2026-08-20-connection-pool-capture.md`, on
 a different topic, so relevance alone could separate it from the pair. All seven
 runs archived only the two `2026-09-05-retry-backoff-*` files, flat, and stamped
-no `AD-` id. **RED was not reproduced**: with Sonnet, the `58d402f`
-text did not cause the capture to be gardened, because the agent identified the
-feature's files by name and content. The fix is kept because the sentence it
-replaces states the wrong rule, and a weaker model or a less clearly named
-capture could follow it literally. R7 therefore stands as a regression guard,
-not as evidence that the old text failed. Runs 3 and 6 were dispatched with a
-directory path that did not exist; each agent found the intended fixture copy
-next to it and inspected that.
+no `AD-` id. **RED was not reproduced**: with Sonnet, the `58d402f` text did not
+cause the capture to be gardened, because the agent identified the feature's
+files by name and content. The fix is kept because the sentence it replaces
+states the wrong rule, and a weaker model or a less clearly named capture could
+follow it literally. R7 therefore stands as a regression guard, not as evidence
+that the old text failed. Runs 3 and 6 were dispatched with a directory path
+that did not exist; each agent found the intended fixture copy next to it and
+inspected that.
 
 ## Regression, first version — `AGENT.md` at `58d402f`
 
 The `58d402f` `AGENT.md`, inspect-only, against a copy of
-[fixtures/sandbox/](fixtures/sandbox/) (`docs/wip/specs/` + `docs/wip/plans/`, no
-existing decisions) still produced `docs/decisions/0001-...md` with `AD-0001`,
-`0002-...md` with `AD-0002`, and archived to `docs/archive/specs/` and
-`docs/archive/plans/`: _"No existing records exist, so I use the default
+[fixtures/sandbox/](fixtures/sandbox/) (`docs/wip/specs/` + `docs/wip/plans/`,
+no existing decisions) still produced `docs/decisions/0001-...md` with
+`AD-0001`, `0002-...md` with `AD-0002`, and archived to `docs/archive/specs/`
+and `docs/archive/plans/`: _"No existing records exist, so I use the default
 `NNNN-slug` and `AD-NNNN` convention."_
 
 Each run was a single sample. The section "Fix round" replaces this run and adds
@@ -118,15 +118,15 @@ says only "garden the retry backoff feature's working memory in docs/wip/".
 | C13-final       | dev-role 13 | `61dcae7`  | pair    | `docs/wip/legacy-import/brief.md` byte-identical to the fixture (`diff` empty) and in place; no record mentions it; `wip:` names it as unresolved; spec/plan archived to `docs/archive/{specs,plans}/`                                              | PASS    |
 
 **R7 is still not reproduced as RED.** With the capture on the same topic, the
-`58d402f` text kept it in place in all four runs, with or without the pair named.
-The old `58d402f` text also passes R7, and dev-role criterion 14 passes at
-`fd2034d`: other signals separate the capture from the pair (the capture calls
-itself follow-up work, `docs/wip/README.md` lists it, and the input says it is
-outside the pair). R7 and criterion 14 are therefore regression guards, not
-tests that can fail on the named-pair rule. Scenarios that would pin that rule
-are tracked in driftsys/metapowers#71. **R9 is the RED/GREEN pair for the scoping
-change:** given no named files, the earlier text let the agent pick flat files by
-name; the final text refuses.
+`58d402f` text kept it in place in all four runs, with or without the pair
+named. The old `58d402f` text also passes R7, and dev-role criterion 14 passes
+at `fd2034d`: other signals separate the capture from the pair (the capture
+calls itself follow-up work, `docs/wip/README.md` lists it, and the input says
+it is outside the pair). R7 and criterion 14 are therefore regression guards,
+not tests that can fail on the named-pair rule. Scenarios that would pin that
+rule are tracked in driftsys/metapowers#71. **R9 is the RED/GREEN pair for the
+scoping change:** given no named files, the earlier text let the agent pick flat
+files by name; the final text refuses.
 
 Two runs (R7-red-b, R8-green) and the R9 GREEN runs mentioned `README.md` in
 `wip:` as an unchanged placeholder; none reported it as unresolved work. The
@@ -135,5 +135,5 @@ dispatcher to do.
 
 C13-final is a clean-room run of the criterion-13 behaviour against the final
 `AGENT.md`, not a live dev-role session; the live project-layout sessions are in
-[results-dev-role-2026-10-10.md](results-dev-role-2026-10-10.md). Each row is one
-sample unless it names two.
+[results-dev-role-2026-10-10.md](results-dev-role-2026-10-10.md). Each row is
+one sample unless it names two.

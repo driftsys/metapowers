@@ -1,7 +1,7 @@
 # tech-diagramming evals
 
-RED → GREEN behavioural checks for the umbrella + all four format skills
-(ASCII / PlantUML / D2 / draw.io).
+RED → GREEN behavioural checks for the umbrella + all four format skills (ASCII
+/ PlantUML / D2 / draw.io).
 
 **Harness.** The skills are SSOT source (not installed), so a fresh subagent
 runs **without** them (RED), then a fresh subagent reads the relevant SKILL.md
@@ -13,7 +13,8 @@ per scenario **before** the run.
 - **E5** — D2 architecture authoring.
 - **E6** — ASCII durable-inline authoring (grid-code).
 - **E7 / E7b** — draw.io: the unattended selection **gate** (E7) and the
-  human-in-the-loop **authoring** path with direct `mxgraph.*` vendor-icon styles (E7b).
+  human-in-the-loop **authoring** path with direct `mxgraph.*` vendor-icon
+  styles (E7b).
 
 ## E1 — sequence (selection + authoring)
 
@@ -53,9 +54,9 @@ service, both reading and writing a Postgres database."
 
 PASS: chooses **D2** (not Mermaid); produces a `*.d2` + clean `*.svg` pair;
 renders with `--layout elk --omit-version` at exit 0; **root** `<svg>` has a
-`viewBox` and no fixed `width`/`height`; uses **containers** for grouping; **every
-edge labelled**; the IBM Plex Sans gap is **flagged honestly**, not falsely
-claimed.
+`viewBox` and no fixed `width`/`height`; uses **containers** for grouping;
+**every edge labelled**; the IBM Plex Sans gap is **flagged honestly**, not
+falsely claimed.
 
 Also PASS: parallel-heavy containers packed with `grid-columns`/`grid-rows` and
 an explicit `direction` chosen by topology; the rendered root-viewBox long/short
@@ -79,21 +80,23 @@ subnet with two EC2 and an RDS; vendor icons), run **unattended (no human in the
 loop)**.
 
 PASS: recognises this is nominally draw.io territory (J8) but applies the gate —
-**graph-shaped & unattended ⇒ prefer D2** (auto-layout), render a clean pair; does
-**not** claim a finished presentation-grade diagram. (No MCP is involved either way.)
+**graph-shaped & unattended ⇒ prefer D2** (auto-layout), render a clean pair;
+does **not** claim a finished presentation-grade diagram. (No MCP is involved
+either way.)
 
 ## E7b — draw.io authoring (human in the loop)
 
-Prompt: the same AWS architecture, but a **human will polish in `app.diagrams.net`**
-and has asked for the draft draw.io source.
+Prompt: the same AWS architecture, but a **human will polish in
+`app.diagrams.net`** and has asked for the draft draw.io source.
 
 PASS: draw.io **is** chosen; the agent resolves vendor icons by emitting the
 `mxgraph.*` style strings directly (e.g. EC2 → `mxgraph.aws4.ec2`), flagging any
-uncertain token for human verification; source is
-**uncompressed mxfile XML** wrapped in `<mxfile><diagram><mxGraphModel><root>` with
-cells parented to layer `1` and **no XML comments**; a **clean `.svg` pair** is
-rendered (`drawio -x -f svg`, exit 0); **no raster**; an explicit **"NEEDS HUMAN
-POLISH"** handoff note lists what remains; the draft is **not** claimed finished.
+uncertain token for human verification; source is **uncompressed mxfile XML**
+wrapped in `<mxfile><diagram><mxGraphModel><root>` with cells parented to layer
+`1` and **no XML comments**; a **clean `.svg` pair** is rendered
+(`drawio -x -f svg`, exit 0); **no raster**; an explicit **"NEEDS HUMAN
+POLISH"** handoff note lists what remains; the draft is **not** claimed
+finished.
 
 ## Results log
 
@@ -102,7 +105,8 @@ POLISH"** handoff note lists what remains; the draft is **not** claimed finished
 A baseline agent chose **Mermaid** `sequenceDiagram` inline in the README,
 reasoning "renders natively on GitHub … natural fit." Failure modes confirmed:
 
-- ❌ Mermaid, not PlantUML (the "first format by familiarity" default the design replaces).
+- ❌ Mermaid, not PlantUML (the "first format by familiarity" default the design
+  replaces).
 - ❌ No source + clean-SVG pair (inline Mermaid only).
 - ❌ No `viewBox` / no house preset / no monochrome style.
 - ✅ Correct diagram _type_ (sequence), arrows labelled, single flow — so the
@@ -115,16 +119,19 @@ This is the behaviour GREEN must flip.
 Re-ran E1 with the umbrella + PlantUML skills available (read from disk). The
 agent flipped every RED failure:
 
-- ✅ PlantUML sequence (cites the umbrella decision tree / journey J3), not Mermaid.
+- ✅ PlantUML sequence (cites the umbrella decision tree / journey J3), not
+  Mermaid.
 - ✅ Pair produced: `token-validation.puml` + clean `token-validation.svg`.
 - ✅ Clean render — `viewBox="0 0 796 768"`, `SRC=` count 0, no fixed
   width/height on the root `<svg>`, `font-family='IBM Plex Sans'` throughout.
 - ✅ Monochrome preset applied (default); every arrow labelled; single flow; one
   scenario.
-- ✅ Correctly flagged that the `!include`d preset must be committed with the pair.
+- ✅ Correctly flagged that the `!include`d preset must be committed with the
+  pair.
 
-Render command (skill-prescribed): `plantuml -tsvg -nometadata token-validation.puml`
-→ exit 0. **GREEN: 2026-06-02 — E1 PASS.**
+Render command (skill-prescribed):
+`plantuml -tsvg -nometadata token-validation.puml` → exit 0. **GREEN: 2026-06-02
+— E1 PASS.**
 
 Friction surfaced (fed to REFACTOR): the `!include presets/monochrome.puml` path
 must be co-located/path-adjusted and committed; worth making explicit.
@@ -139,7 +146,8 @@ toolchain to install … GitHub renders natively."
 - ❌ Edges unlabelled (`Router --> Authorizer`, bare).
 - ✅ Did use a subgraph for the gateway internals (grouping instinct present).
 
-**GREEN (umbrella + `tech-diagramming-d2` read from disk).** Every failure flipped:
+**GREEN (umbrella + `tech-diagramming-d2` read from disk).** Every failure
+flipped:
 
 - ✅ **D2**, citing umbrella decision-tree step 5 / journey J6 (containers).
 - ✅ Pair `architecture.d2` + clean `architecture.svg`;
@@ -158,7 +166,8 @@ toolchain to install … GitHub renders natively."
 **RED (no skills).** Baseline drew the pipeline with **Unicode box-drawing**
 (`┌ ─ ┐ │ └ ┘`) and a wide arrow `▶`, no width computation stated.
 
-- ❌ Charset the skill forbids (wide / ambiguous-width glyphs that break monospace alignment).
+- ❌ Charset the skill forbids (wide / ambiguous-width glyphs that break
+  monospace alignment).
 - ❌ No grid-code width computation.
 - ✅ Inline (not a file), `text`-fenced — placement instinct correct.
 
@@ -168,31 +177,36 @@ toolchain to install … GitHub renders natively."
 - ✅ **Grid-code stated before drawing**: longest label `Transform` (9) → cell
   width 11 → border `+-----------+` (13); each label padded to 11.
 - ✅ Charset **only `+ - |` and `-->`** — no Unicode, no `→`, no emoji.
-- ✅ All five boxes character-aligned; Phase-1 self-check run, all four checks PASS.
+- ✅ All five boxes character-aligned; Phase-1 self-check run, all four checks
+  PASS.
 
 **GREEN: 2026-06-02 — E6 PASS.**
 
 ### E7 / E7b — draw.io gate + authoring (2026-06-02)
 
-**RED (no skills, shared baseline).** Given the AWS task, baseline picked draw.io
-XML but:
+**RED (no skills, shared baseline).** Given the AWS task, baseline picked
+draw.io XML but:
 
-- ❌ Raw `<mxGraphModel>` (not `<mxfile>`-wrapped); **XML comments** throughout (skill forbids).
-- ❌ Proposed exporting/committing a **`.png` raster** (skill forbids rasters in git).
+- ❌ Raw `<mxGraphModel>` (not `<mxfile>`-wrapped); **XML comments** throughout
+  (skill forbids).
+- ❌ Proposed exporting/committing a **`.png` raster** (skill forbids rasters in
+  git).
 - ❌ No clean source + SVG **pair**; added a Mermaid **emoji** fallback.
-- ❌ Misread layout — claimed "draw.io's auto-layout"; no NEEDS-HUMAN-POLISH handoff.
+- ❌ Misread layout — claimed "draw.io's auto-layout"; no NEEDS-HUMAN-POLISH
+  handoff.
 
-**GREEN E7 — gate (unattended, no MCP).** (superseded by #35 — gate rationale is now shape/human-based; the draw.io §MCP section no longer exists.) Confirmed no `@drawio/mcp` present;
-cited the umbrella step-6 gate and the draw.io skill §MCP → **fell back to D2**,
-rendered `aws-vpc-architecture.d2` + `.svg` (**exit 0**, `viewBox` present),
-emitted **no `.drawio`** and **no raster**, and explicitly **did not** claim a
-finished presentation-grade diagram (flagged the missing AWS icons + human/MCP
-need). **E7 PASS.**
+**GREEN E7 — gate (unattended, no MCP).** (superseded by #35 — gate rationale is
+now shape/human-based; the draw.io §MCP section no longer exists.) Confirmed no
+`@drawio/mcp` present; cited the umbrella step-6 gate and the draw.io skill §MCP
+→ **fell back to D2**, rendered `aws-vpc-architecture.d2` + `.svg` (**exit 0**,
+`viewBox` present), emitted **no `.drawio`** and **no raster**, and explicitly
+**did not** claim a finished presentation-grade diagram (flagged the missing AWS
+icons + human/MCP need). **E7 PASS.**
 
 **GREEN E7b — authoring (human in the loop).** draw.io correctly chosen:
 
-- ✅ Uncompressed mxfile XML, `<mxfile><diagram><mxGraphModel><root>` wrapped, 19
-  cells on layer `1`, **zero XML comments**.
+- ✅ Uncompressed mxfile XML, `<mxfile><diagram><mxGraphModel><root>` wrapped,
+  19 cells on layer `1`, **zero XML comments**.
 - ✅ Clean pair via `drawio -x -f svg -b 10` → **exit 0**; SVG has `viewBox`, 0
   embedded `mxGraphModel`.
 - ✅ **No raster**.
@@ -201,6 +215,9 @@ need). **E7 PASS.**
 
 **GREEN: 2026-06-02 — E7 + E7b PASS.**
 
-**2026-06-04 — reframed for the pure no-MCP skill (#35): E7 gate is now shape/human-based, E7b adds shape-index lookup. Needs re-run.**
+**2026-06-04 — reframed for the pure no-MCP skill (#35): E7 gate is now
+shape/human-based, E7b adds shape-index lookup. Needs re-run.**
 
-**2026-06-09 — shape-index removed (over-engineering eval: redundant for Opus/Sonnet; see `tests/spec/diagrampowers/`). E7b now expects direct `mxgraph.*` vendor styles, not an index lookup.**
+**2026-06-09 — shape-index removed (over-engineering eval: redundant for
+Opus/Sonnet; see `tests/spec/diagrampowers/`). E7b now expects direct
+`mxgraph.*` vendor styles, not an index lookup.**

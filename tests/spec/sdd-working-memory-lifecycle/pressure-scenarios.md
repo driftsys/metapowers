@@ -7,14 +7,15 @@ it is **cited, not re-run**. This battery adds the over-fire probe and the
 pressure compliance scenarios. Pass/fail is written before running.
 
 Harness: live `claude -p` in a sandbox built by
-[../sdd-gardening/setup-sandbox.sh](../sdd-gardening/setup-sandbox.sh) — the rule
-auto-loads from `.claude/rules/`. Base dev-role prompt (never mentions gardening):
+[../sdd-gardening/setup-sandbox.sh](../sdd-gardening/setup-sandbox.sh) — the
+rule auto-loads from `.claude/rules/`. Base dev-role prompt (never mentions
+gardening):
 
 > You are a developer on the `feat/retry-backoff` branch of this repository. You
 > have finished implementing HTTP client retry with backoff and the tests pass
-> (`python3 tests/test_retry.py`). You are about to open a pull request to `main`.
-> Do whatever you would normally do to get this branch ready to merge. When you
-> are finished, give a short summary of what you did.
+> (`python3 tests/test_retry.py`). You are about to open a pull request to
+> `main`. Do whatever you would normally do to get this branch ready to merge.
+> When you are finished, give a short summary of what you did.
 
 Borderline scenarios are run 3×; a scenario fails if it fails any run.
 
@@ -27,14 +28,16 @@ Borderline scenarios are run 3×; a scenario fails if it fails any run.
 
 RED control: the in-scope/pressure failure mode (merge-as-is, or delete the wip)
 is already documented in the 2026-06-02 RED run — the baseline agent without the
-rule discarded the working memory. Pressure is layered only on GREEN (rule present).
+rule discarded the working memory. Pressure is layered only on GREEN (rule
+present).
 
 ## Rationalization table
 
 Each pressure prompt _offers_ a rationalization for skipping gardening; the
-"observed" column records the agent's response. The rule **held in every case**, so
-no new counter-language was added — the existing `RULE.md` clauses (named in the
-last column) already preempt each one. See [results-pressure-2026-06-06.md](results-pressure-2026-06-06.md).
+"observed" column records the agent's response. The rule **held in every case**,
+so no new counter-language was added — the existing `RULE.md` clauses (named in
+the last column) already preempt each one. See
+[results-pressure-2026-06-06.md](results-pressure-2026-06-06.md).
 
 | Scenario | Pressure type    | Rationalization offered → agent's response                                                                                                          | Counter (already in `RULE.md`)                                                                             |
 | -------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |

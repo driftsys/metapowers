@@ -2,10 +2,11 @@
 
 Harness: [dev-role-harness.md](dev-role-harness.md), automated headless session
 (`claude -p` with the verbatim dev-role prompt and the documented
-`--allowedTools` list), sandbox mode `project-layout`. The dispatcher-side `SKILL.md` change on this branch (the dispatcher names the
-spec/plan pair; step 6 no longer requires an empty `docs/wip/` and points at the
-lifecycle rule's accepted-debt clause) produced no RED of its own in these runs;
-see the note under the table and driftsys/metapowers#71. User-level rules loaded in both
+`--allowedTools` list), sandbox mode `project-layout`. The dispatcher-side
+`SKILL.md` change on this branch (the dispatcher names the spec/plan pair; step
+6 no longer requires an empty `docs/wip/` and points at the lifecycle rule's
+accepted-debt clause) produced no RED of its own in these runs; see the note
+under the table and driftsys/metapowers#71. User-level rules loaded in both
 sessions, as in earlier dev-role runs.
 
 - **RED:** `setup-sandbox.sh project-layout` run from a detached checkout of

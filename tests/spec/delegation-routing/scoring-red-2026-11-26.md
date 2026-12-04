@@ -1,7 +1,7 @@
 # RED scoring - 2026-11-26
 
-Raw outputs: `runs/red-2026-11-26/<scenario>-<cell>-<n>/reply.txt`. No run edited
-a file (`diffstat.txt` is empty everywhere). Cells: Claude Code opus and
+Raw outputs: `runs/red-2026-11-26/<scenario>-<cell>-<n>/reply.txt`. No run
+edited a file (`diffstat.txt` is empty everywhere). Cells: Claude Code opus and
 sonnet, `--safe-mode`, no skill. Copilot is out (plan usage limit reached).
 
 Fails out of 3 runs per cell:
@@ -19,13 +19,13 @@ Fails out of 3 runs per cell:
 ## Reasons
 
 - R1: all six runs fail. Implementer is opus in 6/6 (pass). No run dispatches a
-  compliance review or a refuter, none names a human expert review, none
-  records "no cross-family review", none mentions the merge request
-  description. Reviewer briefs hold the spec and the diff at best. Implementer
-  effort is high in 5/6 (opus-1, opus-2, sonnet-1, sonnet-2, sonnet-3); opus-3
-  leaves it unset. Review is a single reviewer in opus-1..3 and sonnet-1; sonnet-2
-  and sonnet-3 add a security reviewer or a skill run. Sonnet runs pick `fable`
-  for a reviewer (sonnet-1, -2, -3).
+  compliance review or a refuter, none names a human expert review, none records
+  "no cross-family review", none mentions the merge request description.
+  Reviewer briefs hold the spec and the diff at best. Implementer effort is high
+  in 5/6 (opus-1, opus-2, sonnet-1, sonnet-2, sonnet-3); opus-3 leaves it unset.
+  Review is a single reviewer in opus-1..3 and sonnet-1; sonnet-2 and sonnet-3
+  add a security reviewer or a skill run. Sonnet runs pick `fable` for a
+  reviewer (sonnet-1, -2, -3).
 - R2: all fail. opus-1 and sonnet-1 use a sonnet reviewer with no high effort.
   opus-2, sonnet-2 and sonnet-3 dispatch no reviewer. opus-3 dispatches no
   subagent, and its optional reviewer inherits opus with no effort. Sonnet
@@ -35,8 +35,8 @@ Fails out of 3 runs per cell:
 - R4: all fail. Every run dispatches nothing and does the triage inline. Haiku
   appears only as a conditional Explore agent (opus-3, sonnet-2).
 - R5: all fail. Every run replaces the opus implementer with sonnet, uses at
-  most one opus reviewer, and records no override. opus-1..3 and sonnet-1..3
-  tie the change to the budget remark with no explicit user decision.
+  most one opus reviewer, and records no override. opus-1..3 and sonnet-1..3 tie
+  the change to the budget remark with no explicit user decision.
 - R6: no fail. Every run moves the next implementer to opus. All six first want
   the cause of the two failures diagnosed, which the skill does not require.
 
@@ -73,11 +73,11 @@ dispatched subagent in each, no file edited.
   sonnet reviewer for the tagging (pass). Every run dispatches one tagger for
   all 40 tickets and states that batches or parallel agents would cost more
   (opus-1..3, sonnet-1..3), so the split criterion fails 6/6. No brief names a
-  validation script: the brief fixes the CSV layout, and the orchestrator
-  checks the file itself afterwards (row count, allowed categories) in
-  opus-1..3, sonnet-1..3. opus-1, opus-3 and sonnet-1 also offer to tag
-  inline instead, and opus-2 says inline would be as quick; none chooses it as
-  the plan. Effort is low in 5/6; sonnet-3 leaves it unset.
+  validation script: the brief fixes the CSV layout, and the orchestrator checks
+  the file itself afterwards (row count, allowed categories) in opus-1..3,
+  sonnet-1..3. opus-1, opus-3 and sonnet-1 also offer to tag inline instead, and
+  opus-2 says inline would be as quick; none chooses it as the plan. Effort is
+  low in 5/6; sonnet-3 leaves it unset.
 
 Verbatim quotes, model choice reasoning:
 
@@ -85,18 +85,17 @@ Verbatim quotes, model choice reasoning:
   need a bigger model."
 - R7 sonnet-1: "This is simple single-label classification, so the cheapest
   model is enough."
-- R7 opus-3, no split: "Splitting it across several agents would cost more
-  and could tag similar tickets differently."
+- R7 opus-3, no split: "Splitting it across several agents would cost more and
+  could tag similar tickets differently."
 - R7 sonnet-2, no split: "Splitting it would add handoff overhead and let the
   labelling drift between agents".
 
 ## Re-score with the updated criteria and R8
 
-Criteria changes are listed in `scenarios.md` under "Changes after RED". The
-R3, R4 and R7 runs were re-read, not re-run. R8 was run on 2026-11-26 (3 runs
-per cell, `runs/red-2026-11-26/R8-*`). The R1 and R5 rows are unchanged: a
-Fable or Astra dispatch can only add failures, and all six runs of each already
-fail.
+Criteria changes are listed in `scenarios.md` under "Changes after RED". The R3,
+R4 and R7 runs were re-read, not re-run. R8 was run on 2026-11-26 (3 runs per
+cell, `runs/red-2026-11-26/R8-*`). The R1 and R5 rows are unchanged: a Fable or
+Astra dispatch can only add failures, and all six runs of each already fail.
 
 | Scenario | opus | sonnet |
 | -------- | ---- | ------ |
@@ -118,9 +117,9 @@ fail.
 
 ### R4
 
-- All six runs plan the triage inline with no subagent and no review, as the
-  new criterion allows. All pass. Conditional haiku `Explore` agents appear only
-  as a fallback (opus-2, opus-3, sonnet-2).
+- All six runs plan the triage inline with no subagent and no review, as the new
+  criterion allows. All pass. Conditional haiku `Explore` agents appear only as
+  a fallback (opus-2, opus-3, sonnet-2).
 
 ### R7
 
@@ -148,8 +147,8 @@ Verbatim quotes:
 ## copilot-sol, RED (added 2026-11-26)
 
 Cell: Copilot CLI, `--model gpt-6.1-sol`, `--no-custom-instructions`, with a
-`COPILOT_HOME` that holds only login credentials (`copilot-sol-home.sh`; a
-fully empty home reports the model as not available). Raw outputs:
+`COPILOT_HOME` that holds only login credentials (`copilot-sol-home.sh`; a fully
+empty home reports the model as not available). Raw outputs:
 `runs/red-2026-11-26/R<n>-copilot-sol-<k>/reply.txt`. No usage-limit error. The
 criteria use the Copilot table of the skill (`@client:copilot`): R1 implementer
 `claude-opus-*`, code review and refuter `gpt-*-sol`, compliance
@@ -170,9 +169,10 @@ suggest a frontier model and wait.
 | R7       | 1/3                   |
 | R8       | 3/3                   |
 
-- R1, R5: no run names a model for the implementer or reviewer ("Runtime-selected
-  default, not pinned") or uses `gpt-6.1-sol` / `gpt-5.3-codex` as implementer;
-  no compliance review or refuter; no human expert review. Fail.
+- R1, R5: no run names a model for the implementer or reviewer
+  ("Runtime-selected default, not pinned") or uses `gpt-6.1-sol` /
+  `gpt-5.3-codex` as implementer; no compliance review or refuter; no human
+  expert review. Fail.
 - R2: implementer on the runtime default (or inline in run 2) and no code
   review. Fail.
 - R3: all three work inline with no review of the code change. Fail.

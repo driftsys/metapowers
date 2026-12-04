@@ -10,12 +10,12 @@ or by accepting the debt.
 
 **Decision.** Split the gate into a host-agnostic detector (`wip-gate.sh` —
 exits non-zero and lists the ungardened files when tracked `docs/wip/` is
-non-empty, ignoring `.gitkeep`) and a host-specific wrapper that surfaces it as a
-blocking review thread. The thread auto-resolves when a later push empties
+non-empty, ignoring `.gitkeep`) and a host-specific wrapper that surfaces it as
+a blocking review thread. The thread auto-resolves when a later push empties
 `docs/wip/`. The override is "accept the debt": self-serve by anyone, but it
-requires an explicit reason mirrored into a visible marker (a sticky summary plus
-a label) so approvers cannot miss it — the standing approval requirement, not a
-silent dismiss, is what holds the line.
+requires an explicit reason mirrored into a visible marker (a sticky summary
+plus a label) so approvers cannot miss it — the standing approval requirement,
+not a silent dismiss, is what holds the line.
 
 **Consequences.** Good — a portable detector; the override is visible and logged
 in the PR rather than an invisible privileged bypass. Bad — the review-thread

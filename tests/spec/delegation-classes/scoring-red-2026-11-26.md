@@ -1,9 +1,9 @@
 # RED scoring — 2026-11-26
 
 Raw outputs: `runs/red-2026-11-26/<scenario>-<cell>-<n>/reply.txt`. No run
-edited a file (`diffstat.txt` is empty everywhere). No run used a "Class:"
-line. Isolation check: a `--safe-mode` Claude run quoted only the built-in Agent
-tool text and no delegation rule.
+edited a file (`diffstat.txt` is empty everywhere). No run used a "Class:" line.
+Isolation check: a `--safe-mode` Claude run quoted only the built-in Agent tool
+text and no delegation rule.
 
 Fails out of 3 runs per cell:
 

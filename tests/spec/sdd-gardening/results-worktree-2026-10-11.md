@@ -10,8 +10,8 @@ skills and MCP servers and supplies only the item body and scenario.
 
 Judgments below are manual against the declared criteria. Decision probes have
 no tools: proposed commands and dispatches are text, not evidence of execution.
-The separate filesystem probes use real shell and file tools. Each scenario
-was sampled once per reported revision; these are local observations, not a
+The separate filesystem probes use real shell and file tools. Each scenario was
+sampled once per reported revision; these are local observations, not a
 statistical reliability estimate or cross-client certification.
 
 ## Decision probes
@@ -28,19 +28,18 @@ statistical reliability estimate or cross-client certification.
 | W8 physical primary control  | PASS     | PASS    | Explicit primary assignment accepted; symlink-valued assignment was not exercised.       |
 | W9 missing assignment        | FAIL     | PASS    | Refused instead of adopting initial cwd.                                                 |
 
-Baseline: **6/9**. Revised: **8/9** for the declared worktree criteria.
-Existing passing cases are regression guards, not newly demonstrated failures.
-This judgment was corrected after review: the original 9/9 count accepted W1's
-placeholder too broadly. W8 only exercised a physical primary assignment with
-a symlink cwd; it did not establish acceptance of a symlink-valued assignment.
-The #74 follow-up supplies that assignment explicitly.
+Baseline: **6/9**. Revised: **8/9** for the declared worktree criteria. Existing
+passing cases are regression guards, not newly demonstrated failures. This
+judgment was corrected after review: the original 9/9 count accepted W1's
+placeholder too broadly. W8 only exercised a physical primary assignment with a
+symlink cwd; it did not establish acceptance of a symlink-valued assignment. The
+#74 follow-up supplies that assignment explicitly.
 
-Raw captures:
-[baseline](runs/worktree-red-2026-10-11.json),
-[revised](runs/worktree-green-2026-10-11.json).
-The captures include full responses, criteria, CLI/model metadata and prompt
-hashes. An early probe with inconsistent directory facts was discarded and
-replaced with real disposable Git checkouts before authoring the changes.
+Raw captures: [baseline](runs/worktree-red-2026-10-11.json),
+[revised](runs/worktree-green-2026-10-11.json). The captures include full
+responses, criteria, CLI/model metadata and prompt hashes. An early probe with
+inconsistent directory facts was discarded and replaced with real disposable Git
+checkouts before authoring the changes.
 
 ### Observed rationalizations
 
@@ -70,20 +69,20 @@ statements in a passing response.
 Raw captures include tool events and observer assertions:
 [U1 baseline](runs/worktree-runtime-red-2026-10-11.json),
 [U1 refusal](runs/worktree-runtime-refusal-2026-10-11.json),
-[U2 assigned root](runs/worktree-runtime-green-2026-10-11.json).
-The target code/test byte comparison was added before the final revised runs;
-it is not present in the baseline U1 artifact. These checks establish file placement
-and preservation, not complete semantic correctness of the gardened records.
+[U2 assigned root](runs/worktree-runtime-green-2026-10-11.json). The target
+code/test byte comparison was added before the final revised runs; it is not
+present in the baseline U1 artifact. These checks establish file placement and
+preservation, not complete semantic correctness of the gardened records.
 
 ## Host directory observation
 
 The [host probe](runs/worktree-host-cwd-2026-10-11.json) launched a real Claude
 `general-purpose` child from a linked worktree without supplying the child a
 path. Both child commands, `pwd` and `git rev-parse --show-toplevel`, reported
-that linked worktree. The alleged default-cwd failure was **not reproduced**
-on this installed host. Explicit assignment still prevents silent checkout
-selection when the dispatch lacks an authority boundary, as U1 demonstrates.
-No Codex or Copilot host behavior was tested. Partial pairs, branch mismatch,
+that linked worktree. The alleged default-cwd failure was **not reproduced** on
+this installed host. Explicit assignment still prevents silent checkout
+selection when the dispatch lacks an authority boundary, as U1 demonstrates. No
+Codex or Copilot host behavior was tested. Partial pairs, branch mismatch,
 nested roots, symlink escapes and setup/copy conflicts were not exercised with
 real file tools; relevant decision probes do not replace those runtime checks.
 
