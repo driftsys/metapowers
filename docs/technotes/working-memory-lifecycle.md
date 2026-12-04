@@ -180,6 +180,12 @@ non-empty, and a host-specific **wrapper** that surfaces the result as a
 The gate does **not** run gardening — it only enforces that gardening happened.
 Gardening is triggered as a wrap-up step (§6).
 
+The `gardenpowers` plugin runs the same check earlier, in the session: its
+`sdd-wip-gate` pre-tool hook denies a shell command that contains `gh pr create`
+or `glab mr create` while tracked `docs/wip/` holds work. The hook exists only
+in the plugins for Claude Code and Copilot CLI, because `upskill add` does not
+install hooks. It does not check `git merge`.
+
 ## 6. Gardening: the operation
 
 **Trigger.** Gardening is an **invokable skill**, and the lifecycle rule wires
@@ -519,6 +525,9 @@ specifically:
   records, the durable taxonomy, the trigger wiring (finishing a branch runs
   gardening), early durable capture with explicit implementation status, and the
   lasting-reference policy. Ships the WIP-gate CI script as a resource.
+- **`sdd-wip-gate` (HOOK.md)** — the pre-tool hook of the plugin (§5): it denies
+  the command that opens a pull request or a merge request while tracked
+  `docs/wip/` holds work.
 - **`sdd-gardening` (SKILL.md)** — the on-demand procedure (§6): it **dispatches
   the co-located `sdd-gardener` subagent (AGENT.md)** (§6.0) and surfaces its
   summary to the user. The operation is referred to as "gardening" throughout

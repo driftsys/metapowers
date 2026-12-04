@@ -26,7 +26,7 @@ while IFS= read -r -d '' f; do
     files+=("$f")
 done < <(
     find skills -maxdepth 1 -name '*.bundle.yaml' -print0 2>/dev/null
-    find skills -mindepth 2 -maxdepth 2 \( -name 'RULE.md' -o -name 'SKILL.md' -o -name 'AGENT.md' \) -print0 2>/dev/null
+    find skills -mindepth 2 -maxdepth 2 \( -name 'RULE.md' -o -name 'SKILL.md' -o -name 'AGENT.md' -o -name 'HOOK.md' \) -print0 2>/dev/null
 )
 
 count=0

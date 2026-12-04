@@ -71,6 +71,12 @@ cannot install another plugin, so the `metapowers` plugin does not install
 Superpowers: its `init` skill lists it, and you install it separately. Plugin
 output is experimental in upskill until a smoke test in both clients passes.
 
+The `gardenpowers` plugin also has a pre-tool hook, `sdd-wip-gate`. It denies a
+shell command that contains `gh pr create` or `glab mr create` while
+`git ls-files docs/wip/` lists working memory, and it names the `sdd-gardening`
+skill in the denial. `upskill add` does not install hooks, so only the plugin
+has this check.
+
 ```bash
 # Claude Code
 claude plugin marketplace add driftsys/metapowers

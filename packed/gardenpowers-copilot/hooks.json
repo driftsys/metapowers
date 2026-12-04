@@ -1,6 +1,14 @@
 {
   "version": 1,
   "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "bash",
+        "bash": "UPSKILL_CLIENT=copilot \"${COPILOT_PLUGIN_ROOT}/hooks/sdd-wip-gate/wip-gate-hook.sh\"",
+        "timeoutSec": 10
+      }
+    ],
     "sessionStart": [
       {
         "type": "command",
