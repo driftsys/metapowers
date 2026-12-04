@@ -16,8 +16,7 @@ set -u
 
 METAPOWERS_ROOT="$(git rev-parse --show-toplevel)"
 BUNDLE_PATH="$METAPOWERS_ROOT/skills/metapowers.bundle.yaml"
-# The metapowers bundle no longer requires gardenpowers, so the tests of the
-# gardenpowers items install that bundle directly.
+# The tests of the gardenpowers items install that bundle directly.
 GARDEN_BUNDLE_PATH="$METAPOWERS_ROOT/skills/gardenpowers.bundle.yaml"
 DELEGATION_BUNDLE_PATH="$METAPOWERS_ROOT/skills/delegation-policies.bundle.yaml"
 # The metapowers-core bundle holds the rules alone, with no Superpowers dependency.
@@ -128,31 +127,45 @@ test_colocated_agent_keeps_divergent_name() {
         "expected the co-located skill still installed under the directory name"
 }
 
-test_baseline_installs_core_rules_and_delegation_policies() {
+test_baseline_installs_core_rules_delegation_policies_and_gardenpowers() {
     upskill add "$BUNDLE_PATH" --project --quiet
-    assert_equals "rule:delegation-basics
+    assert_equals "agent:sdd-gardener
+rule:delegation-basics
 rule:delegation-classes
 rule:international-english
 rule:scope-discipline
-skill:delegation-routing" "$(lock_items)" \
-        "the metapowers baseline must install exactly the items of metapowers-core and delegation-policies"
-    assert_equals ".claude/rules/delegation-basics.md
+rule:sdd-working-memory-lifecycle
+skill:delegation-routing
+skill:sdd-gardening" "$(lock_items)" \
+        "the metapowers baseline must install exactly the items of metapowers-core, delegation-policies and gardenpowers"
+    assert_equals ".claude/agents/sdd-gardener.md
+.claude/rules/delegation-basics.md
 .claude/rules/delegation-classes.md
 .claude/rules/international-english.md
 .claude/rules/scope-discipline.md
-.claude/skills/delegation-routing/SKILL.md" "$(files_under .claude)" \
+.claude/rules/sdd-working-memory-lifecycle.md
+.claude/rules/sdd-working-memory-lifecycle/wip-gate.sh
+.claude/skills/delegation-routing/SKILL.md
+.claude/skills/sdd-gardening/SKILL.md" "$(files_under .claude)" \
         "the metapowers baseline must write exactly these Claude Code files"
-    assert_equals ".github/instructions/delegation-basics.instructions.md
+    assert_equals ".github/agents/sdd-gardener.agent.md
+.github/instructions/delegation-basics.instructions.md
 .github/instructions/delegation-classes.instructions.md
 .github/instructions/international-english.instructions.md
 .github/instructions/scope-discipline.instructions.md
-.github/skills/delegation-routing/SKILL.md" "$(files_under .github)" \
+.github/instructions/sdd-working-memory-lifecycle.instructions.md
+.github/instructions/sdd-working-memory-lifecycle/wip-gate.sh
+.github/skills/delegation-routing/SKILL.md
+.github/skills/sdd-gardening/SKILL.md" "$(files_under .github)" \
         "the metapowers baseline must write exactly these Copilot files"
     assert_equals ".agents/rules/delegation-basics/RULE.md
 .agents/rules/delegation-classes/RULE.md
 .agents/rules/international-english/RULE.md
 .agents/rules/scope-discipline/RULE.md
-.agents/skills/delegation-routing/SKILL.md" "$(files_under .agents)" \
+.agents/rules/sdd-working-memory-lifecycle/RULE.md
+.agents/rules/sdd-working-memory-lifecycle/wip-gate.sh
+.agents/skills/delegation-routing/SKILL.md
+.agents/skills/sdd-gardening/SKILL.md" "$(files_under .agents)" \
         "the metapowers baseline must write exactly these opencode files"
 }
 
@@ -186,12 +199,14 @@ test_lockfile_records_rule() {
 test_lockfile_records_bundle_resolution() {
     upskill add "$BUNDLE_PATH" --project --quiet
     # The bundle dependency walk must record exactly metapowers itself and the
-    # bundles it requires: delegation-policies, metapowers-core and superpowers.
+    # bundles it requires: delegation-policies, gardenpowers, metapowers-core
+    # and superpowers.
     assert_equals "delegation-policies
+gardenpowers
 metapowers
 metapowers-core
 superpowers" "$(lock_bundles)" \
-        "expected exactly the delegation-policies, metapowers, metapowers-core and superpowers bundles in the lockfile"
+        "expected exactly the delegation-policies, gardenpowers, metapowers, metapowers-core and superpowers bundles in the lockfile"
 }
 
 test_plugin_install_does_not_block_items() {
