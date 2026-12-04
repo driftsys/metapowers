@@ -518,7 +518,8 @@ never fabricates.
 ## 11. Packaging
 
 Three installable items plus a CI script, all targeting Superpowers
-specifically:
+specifically, and one plugin-only hook that checks tracked `docs/wip/` with or
+without Superpowers:
 
 - **`sdd-working-memory-lifecycle` (RULE.md)** — the always-on guardrails: where
   working memory lives, the mode switch, the WIP-invariant, edit-in-place living

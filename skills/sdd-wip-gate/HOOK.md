@@ -14,7 +14,8 @@ metadata:
 ## pre-tool
 
 Runs `wip-gate-hook.sh` before each shell command. The script denies a command
-that contains `gh pr create` or `glab mr create` when `git ls-files docs/wip/`
-lists a file other than `.gitkeep` or `README.md`. The denial lists the files
-and names the `sdd-gardening` skill. The script prints nothing for every other
+that contains `gh pr create` or `glab mr create`, or the `new` alias of either,
+when git tracks a file under `docs/wip/` at the repository root other than
+`.gitkeep` or `README.md`. The denial lists the files and names the
+`sdd-gardening` skill. The script prints nothing for every other
 command, outside a git repository, and when `docs/wip/` is gitignored.
