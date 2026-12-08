@@ -1,6 +1,6 @@
 {
   "name": "upskill",
   "description": "One-shot install of the driftsys upskill discipline — meta-skills for authoring durable agent content (rules, skills, agents) under upskill management.",
-  "version": "0.9.9",
+  "version": "0.10.0",
   "license": "MIT"
 }
