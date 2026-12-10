@@ -22,7 +22,7 @@
     {
       "name": "metapowers",
       "source": "./packed/metapowers-copilot",
-      "description": "The metapowers baseline — composes Superpowers (TDD/brainstorm/plan, via plugin), metapowers-core (the scope-discipline and international-english rules), and delegation-policies (the delegation rules and the delegation-routing skill)"
+      "description": "The metapowers baseline — composes Superpowers (TDD/brainstorm/plan, via plugin), metapowers-core (the scope-discipline and international-english rules), delegation-policies (the delegation rules and the delegation-routing skill), and gardenpowers (the working-memory lifecycle rule, the sdd-gardening skill and the sdd-gardener agent)"
     },
     {
       "name": "metapowers-core",

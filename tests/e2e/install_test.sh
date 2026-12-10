@@ -16,8 +16,8 @@ set -u
 
 METAPOWERS_ROOT="$(git rev-parse --show-toplevel)"
 BUNDLE_PATH="$METAPOWERS_ROOT/skills/metapowers.bundle.yaml"
-# The metapowers bundle no longer requires gardenpowers, so the tests of the
-# gardenpowers items install that bundle directly.
+# The tests of the gardenpowers items install that bundle directly, so that
+# they test the bundle without the other bundles of the baseline.
 GARDEN_BUNDLE_PATH="$METAPOWERS_ROOT/skills/gardenpowers.bundle.yaml"
 DELEGATION_BUNDLE_PATH="$METAPOWERS_ROOT/skills/delegation-policies.bundle.yaml"
 # The metapowers-core bundle holds the rules alone, with no Superpowers dependency.
@@ -82,6 +82,23 @@ rule:scope-discipline" "$(lock_items)" \
         "$label must write exactly the two opencode rule files"
 }
 
+# Install the given bundle without touching the real user configuration: HOME
+# points at a temp directory, and stub client CLIs that exit 1 come first on
+# PATH. A plugin install of the bundle then fails and upskill skips it with a
+# warning, so the client CLI of the machine writes no file into the project.
+isolated_install() {
+    local isolation cli
+    isolation="$(mktemp -d)"
+    mkdir -p "$isolation/bin" "$isolation/home"
+    for cli in claude copilot code opencode; do
+        printf '#!/bin/sh\nexit 1\n' >"$isolation/bin/$cli"
+        chmod +x "$isolation/bin/$cli"
+    done
+    HOME="$isolation/home" PATH="$isolation/bin:$PATH" \
+        upskill add "$1" --project --quiet
+    rm -rf "$isolation"
+}
+
 # ── Bundle install round-trip ─────────────────────────────────────────────────
 
 test_install_writes_claude_rule() {
@@ -128,31 +145,45 @@ test_colocated_agent_keeps_divergent_name() {
         "expected the co-located skill still installed under the directory name"
 }
 
-test_baseline_installs_core_rules_and_delegation_policies() {
-    upskill add "$BUNDLE_PATH" --project --quiet
-    assert_equals "rule:delegation-basics
+test_baseline_installs_core_rules_delegation_policies_and_gardenpowers() {
+    isolated_install "$BUNDLE_PATH"
+    assert_equals "agent:sdd-gardener
+rule:delegation-basics
 rule:delegation-classes
 rule:international-english
 rule:scope-discipline
-skill:delegation-routing" "$(lock_items)" \
-        "the metapowers baseline must install exactly the items of metapowers-core and delegation-policies"
-    assert_equals ".claude/rules/delegation-basics.md
+rule:sdd-working-memory-lifecycle
+skill:delegation-routing
+skill:sdd-gardening" "$(lock_items)" \
+        "the metapowers baseline must install exactly the items of metapowers-core, delegation-policies and gardenpowers"
+    assert_equals ".claude/agents/sdd-gardener.md
+.claude/rules/delegation-basics.md
 .claude/rules/delegation-classes.md
 .claude/rules/international-english.md
 .claude/rules/scope-discipline.md
-.claude/skills/delegation-routing/SKILL.md" "$(files_under .claude)" \
+.claude/rules/sdd-working-memory-lifecycle.md
+.claude/rules/sdd-working-memory-lifecycle/wip-gate.sh
+.claude/skills/delegation-routing/SKILL.md
+.claude/skills/sdd-gardening/SKILL.md" "$(files_under .claude)" \
         "the metapowers baseline must write exactly these Claude Code files"
-    assert_equals ".github/instructions/delegation-basics.instructions.md
+    assert_equals ".github/agents/sdd-gardener.agent.md
+.github/instructions/delegation-basics.instructions.md
 .github/instructions/delegation-classes.instructions.md
 .github/instructions/international-english.instructions.md
 .github/instructions/scope-discipline.instructions.md
-.github/skills/delegation-routing/SKILL.md" "$(files_under .github)" \
+.github/instructions/sdd-working-memory-lifecycle.instructions.md
+.github/instructions/sdd-working-memory-lifecycle/wip-gate.sh
+.github/skills/delegation-routing/SKILL.md
+.github/skills/sdd-gardening/SKILL.md" "$(files_under .github)" \
         "the metapowers baseline must write exactly these Copilot files"
     assert_equals ".agents/rules/delegation-basics/RULE.md
 .agents/rules/delegation-classes/RULE.md
 .agents/rules/international-english/RULE.md
 .agents/rules/scope-discipline/RULE.md
-.agents/skills/delegation-routing/SKILL.md" "$(files_under .agents)" \
+.agents/rules/sdd-working-memory-lifecycle/RULE.md
+.agents/rules/sdd-working-memory-lifecycle/wip-gate.sh
+.agents/skills/delegation-routing/SKILL.md
+.agents/skills/sdd-gardening/SKILL.md" "$(files_under .agents)" \
         "the metapowers baseline must write exactly these opencode files"
 }
 
@@ -186,12 +217,14 @@ test_lockfile_records_rule() {
 test_lockfile_records_bundle_resolution() {
     upskill add "$BUNDLE_PATH" --project --quiet
     # The bundle dependency walk must record exactly metapowers itself and the
-    # bundles it requires: delegation-policies, metapowers-core and superpowers.
+    # bundles it requires: delegation-policies, gardenpowers, metapowers-core
+    # and superpowers.
     assert_equals "delegation-policies
+gardenpowers
 metapowers
 metapowers-core
 superpowers" "$(lock_bundles)" \
-        "expected exactly the delegation-policies, metapowers, metapowers-core and superpowers bundles in the lockfile"
+        "expected exactly the delegation-policies, gardenpowers, metapowers, metapowers-core and superpowers bundles in the lockfile"
 }
 
 test_plugin_install_does_not_block_items() {
@@ -205,21 +238,10 @@ test_plugin_install_does_not_block_items() {
 
 # ── delegation-policies bundle ────────────────────────────────────────────────
 
-# Install the delegation-policies bundle without touching the real user
-# configuration: HOME points at a temp directory, and stub client CLIs that
-# exit 1 come first on PATH. The bundle declares no plugins, so no stub should
-# run.
+# Install the delegation-policies bundle. The bundle declares no plugins, so no
+# stub client CLI should run.
 dp_install() {
-    local isolation cli
-    isolation="$(mktemp -d)"
-    mkdir -p "$isolation/bin" "$isolation/home"
-    for cli in claude copilot code opencode; do
-        printf '#!/bin/sh\nexit 1\n' >"$isolation/bin/$cli"
-        chmod +x "$isolation/bin/$cli"
-    done
-    HOME="$isolation/home" PATH="$isolation/bin:$PATH" \
-        upskill add "$DELEGATION_BUNDLE_PATH" --project --quiet
-    rm -rf "$isolation"
+    isolated_install "$DELEGATION_BUNDLE_PATH"
 }
 
 test_delegation_policies_installs_exactly_its_items() {
