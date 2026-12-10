@@ -2,7 +2,7 @@
 # Bump `metadata.version` in every upskill SSOT file to the version passed in $1.
 #
 # Invoked by .githooks/post-version.hooks during `git std bump`. Auto-discovers
-# every bundle manifest and every RULE.md / SKILL.md / AGENT.md under skills/
+# every bundle manifest and every RULE.md / SKILL.md / AGENT.md / HOOK.md under skills/
 # so that new items get bumped without editing config — a workaround until
 # git-std supports globs in `[[version_files]]` (driftsys/git-std#506).
 #
@@ -26,7 +26,7 @@ while IFS= read -r -d '' f; do
     files+=("$f")
 done < <(
     find skills -maxdepth 1 -name '*.bundle.yaml' -print0 2>/dev/null
-    find skills -mindepth 2 -maxdepth 2 \( -name 'RULE.md' -o -name 'SKILL.md' -o -name 'AGENT.md' \) -print0 2>/dev/null
+    find skills -mindepth 2 -maxdepth 2 \( -name 'RULE.md' -o -name 'SKILL.md' -o -name 'AGENT.md' -o -name 'HOOK.md' \) -print0 2>/dev/null
 )
 
 count=0

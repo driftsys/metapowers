@@ -9,5 +9,7 @@ items:
   - sdd-gardening
   agents:
   - sdd-gardener
+  hooks:
+  - sdd-wip-gate
 metadata:
   version: 0.2.4

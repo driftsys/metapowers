@@ -63,7 +63,7 @@ contractual — stop. Those framings belong to other methodologies, not this one
 metapowers/
 ├── skills/                   # SSOT items and bundle manifests
 │   ├── <name>/
-│   │   ├── SKILL.md          # or RULE.md or AGENT.md
+│   │   ├── SKILL.md          # or RULE.md, AGENT.md or HOOK.md
 │   │   └── ...               # optional supporting resources
 │   └── <name>.bundle.yaml    # bundle manifests live alongside items
 ├── tests/                    # evals & tests (NOT distributed)
@@ -73,10 +73,10 @@ metapowers/
 ```
 
 `<item-root>` and `<bundle-root>` are both `skills/`. Items live in their own
-directories (kind determined by entrypoint filename: `SKILL.md`, `RULE.md`, or
-`AGENT.md`). Bundle manifests are flat `*.bundle.yaml` files alongside item
-directories. Tracked upstream: a future upskill release may allow separating
-bundles into a sibling `bundles/` directory
+directories (kind determined by entrypoint filename: `SKILL.md`, `RULE.md`,
+`AGENT.md`, or `HOOK.md`). Bundle manifests are flat `*.bundle.yaml` files
+alongside item directories. Tracked upstream: a future upskill release may allow
+separating bundles into a sibling `bundles/` directory
 ([upskill#161](https://github.com/driftsys/upskill/issues/161)).
 
 **Evals and tests live under `tests/`, never inside `skills/`.** `skills/` is
