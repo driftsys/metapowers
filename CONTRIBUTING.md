@@ -17,7 +17,7 @@ Open bugs and feature requests at
 ## What metapowers contains
 
 metapowers is a **source registry** for AI-assistance content, distributed via
-[upskill](https://github.com/driftsys/upskill). It contains three kinds of items
+[upskill](https://github.com/driftsys/upskill). It contains four kinds of items
 plus bundle manifests:
 
 | Kind   | Entrypoint      | Purpose                                   |
@@ -25,6 +25,7 @@ plus bundle manifests:
 | Skill  | `SKILL.md`      | On-demand procedural content              |
 | Rule   | `RULE.md`       | Always-on behavioural guidance            |
 | Agent  | `AGENT.md`      | Standalone subagent specialist            |
+| Hook   | `HOOK.md`       | Client hook, delivered by plugins only    |
 | Bundle | `*.bundle.yaml` | Curated set of items distributed together |
 
 See the [upskill format spec][format-spec] for the on-disk contract.
@@ -37,7 +38,7 @@ See the [upskill format spec][format-spec] for the on-disk contract.
 metapowers/
 ├── skills/                   # SSOT items and bundle manifests
 │   ├── <name>/
-│   │   ├── SKILL.md          # or RULE.md or AGENT.md
+│   │   ├── SKILL.md          # or RULE.md, AGENT.md or HOOK.md
 │   │   └── ...               # optional supporting resources
 │   └── <name>.bundle.yaml    # bundle manifests live alongside items
 ├── packed/                   # generated bundle plugins (upskill pack)

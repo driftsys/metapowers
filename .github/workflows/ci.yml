@@ -82,6 +82,7 @@ jobs:
           git config --global user.email "ci@metapowers.test"
           git config --global user.name "metapowers ci"
       - run: bash tools/bash_unit tests/e2e/install_test.sh
+      - run: bash tools/bash_unit tests/e2e/wip_gate_hook_test.sh
 
   worktree-observer:
     name: worktree observer

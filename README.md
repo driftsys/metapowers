@@ -64,13 +64,19 @@ generates them from `skills/` into `packed/`, and CI fails when the committed
 output differs from a new run. The `superpowers` bundle only points at
 third-party plugins and has no plugin of its own.
 
-A plugin holds the skills and agents of its bundle. When the bundle has rules,
-the plugin also has an `init` skill, which installs the rules with
+A plugin holds the skills, agents and hooks of its bundle. When the bundle has
+rules, the plugin also has an `init` skill, which installs the rules with
 `upskill add`, and a session-start hook, which runs `upskill update --notice`
 like the `upskill` plugin below. Both need upskill on your `PATH`. A plugin
 cannot install another plugin, so the `metapowers` plugin does not install
 Superpowers: its `init` skill lists it, and you install it separately. Plugin
 output is experimental in upskill until a smoke test in both clients passes.
+
+The `gardenpowers` plugin also has a pre-tool hook, `sdd-wip-gate`. It denies a
+shell command that contains `gh pr create` or `glab mr create` (or the `new`
+alias of either) while git tracks working memory under `docs/wip/`, and it names
+the `sdd-gardening` skill in the denial. `upskill add` does not install hooks,
+so only the plugin has this check.
 
 ```bash
 # Claude Code

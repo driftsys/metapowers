@@ -17,6 +17,7 @@ lint:
 test:
     python3 tests/spec/sdd-gardening/test_reference_regressions.py
     bash tools/bash_unit tests/e2e/install_test.sh
+    bash tools/bash_unit tests/e2e/wip_gate_hook_test.sh
     PYTHONDONTWRITEBYTECODE=1 python3 tests/spec/sdd-gardening/worktree-observer.test.py
     PYTHONDONTWRITEBYTECODE=1 python3 tests/spec/sdd-gardening/check-observer-mutations.py
 
