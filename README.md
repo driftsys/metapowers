@@ -74,9 +74,10 @@ output is experimental in upskill until a smoke test in both clients passes.
 
 The `gardenpowers` plugin also has a pre-tool hook, `sdd-wip-gate`. It denies a
 shell command that contains `gh pr create` or `glab mr create` (or the `new`
-alias of either) while git tracks working memory under `docs/wip/`, and it names
-the `sdd-gardening` skill in the denial. `upskill add` does not install hooks,
-so only the plugin has this check.
+alias of either) while the branch adds working memory under `docs/wip/`, and it
+names the `sdd-gardening` skill in the denial. Files that are already on the
+default branch (`origin/HEAD`) do not count. `upskill add` does not install
+hooks, so only the plugin has this check.
 
 ```bash
 # Claude Code
