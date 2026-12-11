@@ -10,7 +10,8 @@ METAPOWERS_ROOT="$(git rev-parse --show-toplevel)"
 HOOK="$METAPOWERS_ROOT/skills/sdd-wip-gate/wip-gate-hook.sh"
 SPEC="docs/wip/specs/2026-01-01-retry-design.md"
 
-# Per-test fixture: a new git repository with one tracked spec in docs/wip/.
+# Per-test fixture: a new git repository whose default branch is origin/main,
+# and a feature branch that adds one spec in docs/wip/.
 setup() {
     REPO_DIR="$(mktemp -d)"
     OTHER_DIR="$(mktemp -d)"
@@ -18,10 +19,32 @@ setup() {
     git init --quiet --initial-branch=main
     git config user.email "e2e@metapowers.test"
     git config user.name "metapowers e2e"
+    echo "# project" >README.md
+    git add README.md
+    git commit --quiet -m "chore: init"
+    set_default_branch
+    git checkout --quiet -b feat
     mkdir -p docs/wip/specs src
     echo "# spec" >"$SPEC"
     git add docs
     git commit --quiet -m "docs: add spec"
+}
+
+# Point origin/main and origin/HEAD at the main branch, as a clone does.
+set_default_branch() {
+    git update-ref refs/remotes/origin/main refs/heads/main
+    git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
+}
+
+# Commit a file on main, outside the feature branch, and return to the branch.
+commit_on_main() {
+    git checkout --quiet main
+    mkdir -p "$(dirname "$1")"
+    echo "# old" >"$1"
+    git add "$1"
+    git commit --quiet -m "docs: add $1"
+    set_default_branch
+    git checkout --quiet feat
 }
 
 teardown() {
@@ -179,4 +202,58 @@ test_reason_is_valid_json_for_unusual_file_names() {
     reason="$(echo "$out" | jq -r '.hookSpecificOutput.permissionDecisionReason')"
     assert "echo '$reason' | grep -qF 'quoted'"
     assert "echo '$reason' | grep -qF 'slash.md'"
+}
+
+# ── Branch scope: only files that the branch adds count ──────────────────────
+
+test_silent_when_the_spec_is_already_on_main_and_the_branch_adds_none() {
+    git checkout --quiet main
+    git checkout --quiet -b other
+    commit_on_main "docs/wip/specs/2025-06-01-old-design.md"
+    git checkout --quiet other
+    git merge --quiet --no-edit main
+    assert_silent "gh pr create --fill"
+}
+
+test_silent_when_the_branch_changes_a_spec_from_main() {
+    commit_on_main "docs/wip/plans/2025-06-01-old-plan.md"
+    git merge --quiet --no-edit main
+    git rm --quiet "$SPEC"
+    echo "update" >>docs/wip/plans/2025-06-01-old-plan.md
+    git add docs
+    git commit --quiet -m "docs: update the old plan"
+    assert_silent "gh pr create --fill"
+}
+
+test_reason_lists_only_the_files_the_branch_adds() {
+    commit_on_main "docs/wip/specs/2025-06-01-old-design.md"
+    git merge --quiet --no-edit main
+    reason="$(claude_reason "gh pr create --fill")"
+    assert "echo '$reason' | grep -qF '$SPEC'" "reason must list the file of the branch"
+    assert_fail "echo '$reason' | grep -qF '2025-06-01-old-design.md'" "reason must not list a file from main"
+}
+
+test_denies_when_main_moved_on_after_the_branch_started() {
+    commit_on_main "src/other.txt"
+    assert_equals "deny" "$(claude_decision "gh pr create --fill")"
+}
+
+test_silent_after_the_branch_gardens_its_spec() {
+    mkdir -p docs/archive/specs
+    git mv "$SPEC" docs/archive/specs/
+    git commit --quiet -m "docs: garden"
+    assert_silent "gh pr create --fill"
+}
+
+test_silent_without_a_default_branch() {
+    git symbolic-ref --delete refs/remotes/origin/HEAD
+    git update-ref -d refs/remotes/origin/main
+    assert_silent "gh pr create --fill"
+}
+
+test_silent_on_the_default_branch_itself() {
+    git checkout --quiet main
+    git merge --quiet feat
+    set_default_branch
+    assert_silent "gh pr create --fill"
 }
