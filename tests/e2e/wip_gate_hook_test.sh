@@ -47,9 +47,26 @@ commit_on_main() {
     git checkout --quiet feat
 }
 
+# Publish the fixture repository as a bare remote whose default branch is main.
+make_remote() {
+    git clone --quiet --bare "$REPO_DIR" "$OTHER_DIR/origin.git"
+    git -C "$OTHER_DIR/origin.git" symbolic-ref HEAD refs/heads/main
+}
+
+# Replace the fixture repository with a shallow clone of the remote; the clone
+# becomes the repository under test.
+use_shallow_clone() {
+    FIXTURE_DIR="$REPO_DIR"
+    REPO_DIR="$OTHER_DIR/clone"
+    git clone --quiet --depth 1 "$@" "file://$OTHER_DIR/origin.git" "$REPO_DIR"
+    cd "$REPO_DIR" || fail "cannot cd into $REPO_DIR"
+    git config user.email "e2e@metapowers.test"
+    git config user.name "metapowers e2e"
+}
+
 teardown() {
     cd "$METAPOWERS_ROOT" || return
-    rm -rf "$REPO_DIR" "$OTHER_DIR"
+    rm -rf "$REPO_DIR" "$OTHER_DIR" "${FIXTURE_DIR:-}"
 }
 
 claude_payload() {
@@ -245,9 +262,94 @@ test_silent_after_the_branch_gardens_its_spec() {
     assert_silent "gh pr create --fill"
 }
 
-test_silent_without_a_default_branch() {
+test_silent_without_any_remote_branch() {
     git symbolic-ref --delete refs/remotes/origin/HEAD
     git update-ref -d refs/remotes/origin/main
+    assert_silent "gh pr create --fill"
+}
+
+test_denies_without_origin_head() {
+    git symbolic-ref --delete refs/remotes/origin/HEAD
+    assert_equals "deny" "$(claude_decision "gh pr create --fill")"
+}
+
+test_denies_when_the_remote_has_another_name() {
+    git symbolic-ref --delete refs/remotes/origin/HEAD
+    git update-ref -d refs/remotes/origin/main
+    git update-ref refs/remotes/upstream/main refs/heads/main
+    assert_equals "deny" "$(claude_decision "gh pr create --fill")"
+}
+
+test_reason_omits_the_files_of_a_newer_upstream_in_a_stale_fork() {
+    # origin/main stays at the fork point; upstream/main moves on and adds a
+    # spec, and the branch merges upstream/main.
+    git checkout --quiet main
+    mkdir -p docs/wip/specs
+    echo "# upstream" >docs/wip/specs/2025-07-01-upstream-design.md
+    git add docs
+    git commit --quiet -m "docs: add upstream spec"
+    git update-ref refs/remotes/upstream/main refs/heads/main
+    git checkout --quiet feat
+    git merge --quiet --no-edit upstream/main
+    reason="$(claude_reason "gh pr create --fill")"
+    assert "echo '$reason' | grep -qF '$SPEC'" "reason must list the file of the branch"
+    assert_fail "echo '$reason' | grep -qF 'upstream-design.md'" "reason must not list a file from upstream"
+}
+
+test_silent_for_a_branch_cut_from_another_long_lived_branch() {
+    git checkout --quiet main
+    git checkout --quiet -b develop
+    mkdir -p docs/wip/specs
+    echo "# develop" >docs/wip/specs/2025-08-01-develop-design.md
+    git add docs
+    git commit --quiet -m "docs: add develop spec"
+    git update-ref refs/remotes/origin/develop refs/heads/develop
+    git checkout --quiet -b feat-2
+    echo "x" >code.txt
+    git add code.txt
+    git commit --quiet -m "feat: add code"
+    assert_silent "gh pr create --base develop --fill"
+}
+
+test_denies_after_the_branch_is_pushed() {
+    git update-ref refs/remotes/origin/feat refs/heads/feat
+    reason="$(claude_reason "gh pr create --fill")"
+    assert "echo '$reason' | grep -qF '$SPEC'" "reason must list the file of the pushed branch"
+}
+
+test_denies_in_a_shallow_clone_and_lists_only_the_new_spec() {
+    commit_on_main "docs/wip/specs/2025-06-01-old-design.md"
+    commit_on_main "src/later.txt"
+    make_remote
+    use_shallow_clone
+    git checkout --quiet -b agent
+    mkdir -p docs/wip/specs
+    echo "# new" >docs/wip/specs/2026-02-01-new-design.md
+    git add docs
+    git commit --quiet -m "docs: add spec"
+    reason="$(claude_reason "gh pr create --fill")"
+    assert "echo '$reason' | grep -qF '2026-02-01-new-design.md'" "reason must list the new spec"
+    assert_fail "echo '$reason' | grep -qF '2025-06-01-old-design.md'" "reason must not list a file from the clone boundary"
+}
+
+test_silent_when_the_shallow_boundary_is_on_no_remote_branch() {
+    # The remote branch that held the boundary commit was pruned; only an
+    # unrelated remote branch is left.
+    commit_on_main "docs/wip/specs/2025-06-01-old-design.md"
+    git checkout --quiet --orphan other
+    git rm --quiet -rf .
+    echo "x" >other.txt
+    git add other.txt
+    git commit --quiet -m "chore: other"
+    git checkout --quiet feat
+    make_remote
+    use_shallow_clone --no-single-branch --branch main
+    git checkout --quiet -b agent
+    git update-ref -d refs/remotes/origin/main
+    git symbolic-ref --delete refs/remotes/origin/HEAD 2>/dev/null
+    echo "x" >code.txt
+    git add code.txt
+    git commit --quiet -m "feat: add code"
     assert_silent "gh pr create --fill"
 }
 

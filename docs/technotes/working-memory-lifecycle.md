@@ -183,11 +183,11 @@ Gardening is triggered as a wrap-up step (§6).
 The `gardenpowers` plugin runs a narrower check earlier, in the session: its
 `sdd-wip-gate` pre-tool hook denies a shell command that contains `gh pr create`
 or `glab mr create` while the branch adds work under `docs/wip/`. It counts only
-the files added since the merge base with `origin/HEAD`, so working memory that
-is already on the default branch does not block the request; reporting that
-stays the job of the CI gate. The hook exists only in the plugins for Claude
-Code and Copilot CLI, because `upskill add` does not install hooks. It does not
-check `git merge`.
+the files added by commits that no other remote branch holds, so working memory
+that is already on the default branch, a `develop` branch or the `upstream` of a
+fork does not block the request; reporting that stays the job of the CI gate.
+The hook exists only in the plugins for Claude Code and Copilot CLI, because
+`upskill add` does not install hooks. It does not check `git merge`.
 
 ## 6. Gardening: the operation
 

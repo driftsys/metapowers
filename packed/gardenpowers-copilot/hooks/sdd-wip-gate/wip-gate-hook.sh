@@ -21,18 +21,29 @@ if [ "${UPSKILL_CLIENT:-}" = copilot ] && [ -n "${COPILOT_PROJECT_DIR:-}" ]; the
   cd -- "$COPILOT_PROJECT_DIR" 2>/dev/null || exit 0
 fi
 
-# Only the working memory that this branch adds counts: files added under
-# docs/wip/ between the merge base with the default branch (origin/HEAD) and
-# HEAD. Files already on the default branch are reported by wip-gate.sh in CI,
-# not here. Without a default branch or a merge base the script allows the
-# command. Placeholder files do not count, and a gitignored docs/wip/ is never
-# committed. `:(top)` makes the check apply from any directory of the
-# repository. `core.quotePath=true` keeps the output ASCII, so the reason is
-# valid JSON.
-default=$(git symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null) || exit 0
-base=$(git merge-base HEAD "$default" 2>/dev/null) || exit 0
-tracked=$(git -c core.quotePath=true diff --name-only --no-renames \
-  --diff-filter=A "$base" HEAD -- ':(top)docs/wip/' 2>/dev/null |
+# Only the working memory that this branch adds counts: files under docs/wip/
+# that are still in HEAD and were added by a commit that no remote-tracking
+# branch holds, except the remote copies of this branch itself. Files that
+# another branch already holds (the default branch, a develop branch, a newer
+# upstream) are reported by wip-gate.sh in CI, not here. On the default
+# branch, origin/HEAD still holds every commit, so nothing counts. The script
+# allows the command when the repository has no remote-tracking branch. The
+# boundary commits of a shallow clone are left out, because they show every
+# file as added. Commits that exist only on a local branch that was never
+# pushed count as this branch's work. Placeholder files do not count,
+# and a gitignored docs/wip/ is never committed. `core.quotePath=true` keeps
+# the output ASCII, so the reason is valid JSON.
+top=$(git rev-parse --show-toplevel 2>/dev/null) && cd -- "$top" || exit 0
+[ -n "$(git for-each-ref --count=1 refs/remotes/)" ] || exit 0
+branch=$(git symbolic-ref -q --short HEAD 2>/dev/null) || branch=
+shallow=$(git rev-parse --git-path shallow)
+boundary=$(cat -- "$shallow" 2>/dev/null)
+# shellcheck disable=SC2086 # $boundary is a list of commit ids
+added=$(git -c core.quotePath=true log --no-renames --diff-filter=A \
+  --name-only --format= HEAD --not --exclude="*/$branch" --remotes $boundary \
+  -- docs/wip/ 2>/dev/null) || exit 0
+tracked=$(git -c core.quotePath=true ls-tree -r --name-only HEAD -- docs/wip/ |
+  ADDED="$added" awk 'BEGIN { n = split(ENVIRON["ADDED"], a, "\n"); for (i = 1; i <= n; i++) s[a[i]] = 1 } ($0 in s)' |
   grep -vE '/(\.gitkeep|README\.md)$')
 [ -n "$tracked" ] || exit 0
 
