@@ -22,6 +22,7 @@ setup() {
     echo "# project" >README.md
     git add README.md
     git commit --quiet -m "chore: init"
+    git remote add origin "$OTHER_DIR/origin.git"
     set_default_branch
     git checkout --quiet -b feat
     mkdir -p docs/wip/specs src
@@ -219,6 +220,8 @@ test_reason_is_valid_json_for_unusual_file_names() {
     reason="$(echo "$out" | jq -r '.hookSpecificOutput.permissionDecisionReason')"
     assert "echo '$reason' | grep -qF 'quoted'"
     assert "echo '$reason' | grep -qF 'slash.md'"
+    assert "echo '$reason' | grep -qF 'caf'" "reason must list the non-ASCII name"
+    assert_fail "printf '%s' '$reason' | LC_ALL=C grep -q '[^ -~]'" "reason must be ASCII"
 }
 
 # ── Branch scope: only files that the branch adds count ──────────────────────
@@ -329,7 +332,7 @@ test_denies_in_a_shallow_clone_and_lists_only_the_new_spec() {
     git commit --quiet -m "docs: add spec"
     reason="$(claude_reason "gh pr create --fill")"
     assert "echo '$reason' | grep -qF '2026-02-01-new-design.md'" "reason must list the new spec"
-    assert_fail "echo '$reason' | grep -qF '2025-06-01-old-design.md'" "reason must not list a file from the clone boundary"
+    assert_fail "echo '$reason' | grep -qF '2025-06-01-old-design.md'" "reason must not list a file from main"
 }
 
 test_silent_when_the_shallow_boundary_is_on_no_remote_branch() {
@@ -357,5 +360,57 @@ test_silent_on_the_default_branch_itself() {
     git checkout --quiet main
     git merge --quiet feat
     set_default_branch
+    assert_silent "gh pr create --fill"
+}
+
+test_denies_for_a_spec_added_in_a_merge_commit() {
+    git rm --quiet "$SPEC"
+    git commit --quiet -m "docs: drop spec"
+    commit_on_main "docs/wip/specs/2025-06-01-old-design.md"
+    git merge --quiet --no-commit main >/dev/null
+    echo "# merge" >docs/wip/specs/2026-03-01-merge-design.md
+    git add docs
+    git commit --quiet -m "chore: merge main"
+    reason="$(claude_reason "gh pr create --fill")"
+    assert "echo '$reason' | grep -qF '2026-03-01-merge-design.md'" "reason must list the spec added in the merge"
+    assert_fail "echo '$reason' | grep -qF '2025-06-01-old-design.md'" "reason must not list a file from main"
+}
+
+test_silent_when_a_remote_branch_with_a_longer_name_holds_the_spec() {
+    # origin/team/feat holds the spec; only origin/feat is this branch's copy.
+    git update-ref refs/remotes/origin/team/feat refs/heads/feat
+    assert_silent "gh pr create --fill"
+}
+
+test_denies_for_a_spec_renamed_inside_wip() {
+    commit_on_main "docs/wip/specs/2025-06-01-old-design.md"
+    git merge --quiet --no-edit main
+    git mv docs/wip/specs/2025-06-01-old-design.md docs/wip/specs/2026-04-01-renamed-design.md
+    git commit --quiet -m "docs: rename spec"
+    reason="$(claude_reason "gh pr create --fill")"
+    assert "echo '$reason' | grep -qF '2026-04-01-renamed-design.md'" "reason must list the renamed spec"
+}
+
+test_denies_when_a_second_remote_holds_a_copy_of_the_branch() {
+    git remote add fork "$OTHER_DIR/fork.git"
+    git update-ref refs/remotes/fork/feat refs/heads/feat
+    assert_equals "deny" "$(claude_decision "gh pr create --fill")"
+}
+
+test_denies_for_a_branch_name_with_a_slash_after_it_is_pushed() {
+    git branch --quiet -m feat feat/x
+    git update-ref refs/remotes/origin/feat/x refs/heads/feat/x
+    assert "claude_reason 'gh pr create --fill' | grep -qF '$SPEC'" "reason must list the file of the pushed branch"
+}
+
+test_detached_head_excludes_no_remote_branch() {
+    # The spec is on main and origin/HEAD is not set, so only origin/main holds
+    # it. A detached HEAD has no branch, so no remote branch is excluded.
+    commit_on_main "docs/wip/specs/2025-06-01-old-design.md"
+    git symbolic-ref --delete refs/remotes/origin/HEAD
+    git rm --quiet "$SPEC"
+    git commit --quiet -m "docs: drop spec"
+    git merge --quiet --no-edit main
+    git checkout --quiet --detach
     assert_silent "gh pr create --fill"
 }
