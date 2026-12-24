@@ -12,8 +12,45 @@
     "sessionStart": [
       {
         "type": "command",
-        "bash": "if [ -n \"${COPILOT_PROJECT_DIR:-}\" ]; then cd -- \"$COPILOT_PROJECT_DIR\" >/dev/null 2>&1 || exit 0; fi; command -v upskill >/dev/null 2>&1 || exit 0; n=$(upskill update --notice --repeat 2>/dev/null) || exit 0; [ -n \"$n\" ] || exit 0; t=$(printf '%s\\n' \"$n\" | tr '\\001-\\011\\013-\\037' ' ' | sed -e 's/\\\\/\\\\\\\\/g' -e 's/\"/\\\\\"/g' | awk 'NR>1{printf \"\\\\n\"} {printf \"%s\",$0}'); printf '{\"additionalContext\":\"Tell the user at the start of your first reply: %s\"}\\n' \"$t\"",
-        "timeoutSec": 30
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot session-start delegation-basics 3976095ac96dbda2"
+      },
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot session-start delegation-classes a61cf42163985a1f"
+      },
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot session-start international-english 5af3afa6d19f04a2"
+      },
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot session-start scope-discipline f19828e58edda7bd"
+      },
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot session-start sdd-working-memory-lifecycle c66e12674a50183e"
+      }
+    ],
+    "subagentStart": [
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot subagent-start delegation-basics 3976095ac96dbda2"
+      },
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot subagent-start delegation-classes a61cf42163985a1f"
+      },
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot subagent-start international-english 5af3afa6d19f04a2"
+      },
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot subagent-start scope-discipline f19828e58edda7bd"
+      },
+      {
+        "type": "command",
+        "bash": "sh \"${COPILOT_PLUGIN_ROOT}/hooks/rule.sh\" copilot subagent-start sdd-working-memory-lifecycle c66e12674a50183e"
       }
     ]
   }

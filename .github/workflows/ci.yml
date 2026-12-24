@@ -48,21 +48,21 @@ jobs:
       # Pinned: a new upskill release can change the packed output. To move
       # to a new release, change this value, run the pack command below with
       # that release, and commit the result in the same pull request.
-      UPSKILL_VERSION: v0.10.2
+      UPSKILL_VERSION: v0.11.0
     steps:
       - uses: actions/checkout@v6
       - name: Install upskill
         run: |
           curl -fsSL https://raw.githubusercontent.com/driftsys/upskill/main/install.sh | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - run: upskill pack --all --force --source https://github.com/driftsys/metapowers --out packed --catalog .
+      - run: upskill pack --all --force --out packed --catalog .
       - name: Fail when the committed output differs
         run: |
           status="$(git status --porcelain)"
           if [ -n "$status" ]; then
             echo "$status"
             git diff --stat
-            echo "::error::packed/ or a marketplace file differs from a new pack run. Run 'upskill pack --all --force --source https://github.com/driftsys/metapowers --out packed --catalog .' with upskill $UPSKILL_VERSION and commit the result."
+            echo "::error::packed/ or a marketplace file differs from a new pack run. Run 'upskill pack --all --force --out packed --catalog .' with upskill $UPSKILL_VERSION and commit the result."
             exit 1
           fi
 
