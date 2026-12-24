@@ -65,12 +65,13 @@ output differs from a new run. The `superpowers` bundle only points at
 third-party plugins and has no plugin of its own.
 
 A plugin holds the skills, agents and hooks of its bundle. When the bundle has
-rules, the plugin also has an `init` skill, which installs the rules with
-`upskill add`, and a session-start hook, which runs `upskill update --notice`
-like the `upskill` plugin below. Both need upskill on your `PATH`. A plugin
-cannot install another plugin, so the `metapowers` plugin does not install
-Superpowers: its `init` skill lists it, and you install it separately. Plugin
-output is experimental in upskill until a smoke test in both clients passes.
+rules without a path scope, the plugin also gives each of them to the model
+through a hook at session start and at subagent start. The hook needs no upskill
+on your `PATH`. It prints nothing for a rule that the project or your home
+directory already holds as a file. A plugin cannot install another plugin, so
+the `metapowers` plugin does not install Superpowers: its `metapowers-plugins`
+skill lists it, and you install it separately. Plugin output is experimental in
+upskill until a smoke test in both clients passes.
 
 The `gardenpowers` plugin also has a pre-tool hook, `sdd-wip-gate`. It denies a
 shell command that contains `gh pr create` or `glab mr create` (or the `new`

@@ -1,0 +1,6 @@
+{
+  "hookSpecificOutput": {
+    "hookEventName": "SessionStart",
+    "additionalContext": "Delegate bounded mechanical work to a Sonnet subagent \u2014 the `Agent` tool with\n`model: \"sonnet\"`. This covers shell and scripting work, `gh` and `git`\ninterrogation, reproducing a reported failure, mechanical sweeps across many\nfiles, and reading a large artifact to answer one specific question.\n\nWhen a task has a class from the `delegation-classes` rule, choose the model\nwith the `delegation-routing` skill instead.\n\nDelegate above roughly four tool calls. Below that, a subagent's fresh context\nload costs more than running the work inline.\n\nKeep the main loop on the strong model. It holds the conversation and decides\nwhat \"done\" means, so a cheaper main loop lowers the quality of the decisions\nrather than the cost of the work.\n\nAsk before launching a multi-agent workflow or a deep-research run. One\nsubagent running a sweep is routine; a fan-out spawning many agents is a spend\ndecision that belongs to the user.\n\nEscalate above the main loop's model only when designing the falsifying\nexperiment is itself the hard part. Long is a fan-out, unfamiliar is a search,\nand a high finding count is usually a structural problem \u2014 none of the three is\na reason to escalate."
+  }
+}

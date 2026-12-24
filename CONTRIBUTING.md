@@ -100,7 +100,7 @@ two marketplace files. Regenerate them with the upskill release that
 the same pull request:
 
 ```bash
-upskill pack --all --force --source https://github.com/driftsys/metapowers --out packed --catalog .
+upskill pack --all --force --out packed --catalog .
 ```
 
 `pack` deletes no plugin directory. When a bundle leaves `skills/`, delete its
