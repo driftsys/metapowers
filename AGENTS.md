@@ -177,11 +177,11 @@ Use the meta-skills — don't freestyle:
 
 - `superpowers:brainstorming` BEFORE authoring — resolve intent, scope, the
   triggering condition, and the failure mode the item prevents.
-- `superpowers:writing-rules` for `RULE.md`.
+- `upskill:writing-rules` for `RULE.md`.
 - `superpowers:writing-skills` for `SKILL.md` — descriptions start with
   `Use when…` (triggering conditions only, never a workflow summary); bodies
   follow the SKILL.md template; RED-GREEN-REFACTOR is mandatory.
-- `superpowers:writing-subagents` for `AGENT.md`.
+- `upskill:writing-subagents` for `AGENT.md`.
 
 PR descriptions explain the **concern** the item addresses — the problem, the
 trigger, the failure mode — not just what the item contains.
