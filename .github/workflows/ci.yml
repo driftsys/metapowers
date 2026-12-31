@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Pinned: a new upskill release can change the packed output. To move
-      # to a new release, change this value, run the pack command below with
+      # to a new release, change this value, run both pack commands below with
       # that release, and commit the result in the same pull request.
       UPSKILL_VERSION: v0.12.0
     steps:
@@ -55,14 +55,23 @@ jobs:
         run: |
           curl -fsSL https://raw.githubusercontent.com/driftsys/upskill/main/install.sh | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      # pack deletes no old directory, so a leftover plugin must not pass.
+      - run: rm -r packed plugins
       - run: upskill pack --all --force --out packed --catalog .
+      # The upskill plugin is packed from the upskill source at the same release.
+      - name: Pack the upskill plugin
+        run: |
+          git clone --quiet --depth 1 --branch "$UPSKILL_VERSION" \
+            https://github.com/driftsys/upskill "$RUNNER_TEMP/upskill"
+          cd "$RUNNER_TEMP/upskill"
+          upskill pack upskill --force --out "$GITHUB_WORKSPACE/plugins" --catalog "$GITHUB_WORKSPACE"
       - name: Fail when the committed output differs
         run: |
           status="$(git status --porcelain)"
           if [ -n "$status" ]; then
             echo "$status"
             git diff --stat
-            echo "::error::packed/ or a marketplace file differs from a new pack run. Run 'upskill pack --all --force --out packed --catalog .' with upskill $UPSKILL_VERSION and commit the result."
+            echo "::error::packed/, plugins/ or a marketplace file differs from a new pack run. With upskill $UPSKILL_VERSION, run 'upskill pack --all --force --out packed --catalog .' here for packed/, and the pack command in the Release section of the upskill CONTRIBUTING.md for plugins/. Delete a directory that these commands do not write. Commit the result."
             exit 1
           fi
 

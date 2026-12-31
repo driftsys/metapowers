@@ -42,7 +42,7 @@ teardown() {
 # ── Lockfile and output helpers ───────────────────────────────────────────────
 
 # Print the installed items of the lockfile as sorted "kind:name" lines, one
-# line per item of any kind (rules, skills, agents, commands, hooks).
+# line per item of any kind (rules, skills, agents).
 lock_items() {
     python3 -c '
 import json
