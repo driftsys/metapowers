@@ -96,7 +96,7 @@ This repository publishes a plugin named `upskill` for each client: one for
 Claude Code and one for Copilot CLI. Each plugin is the upskill integration for
 that client. It gives you the upskill skills, such as `/upskill:writing-rules`
 and `/upskill:managing-content`. When a session starts, it prints the command
-that installs the `upskill` CLI if the CLI is missing, at most once a day, and
+that installs the `upskill` CLI if the CLI is missing (normally once a day), and
 otherwise reports the available updates:
 
 - In Claude Code, the plugin runs `upskill update --notice`. The user sees the
@@ -106,9 +106,9 @@ otherwise reports the available updates:
   to tell the user. It runs `upskill update --notice --repeat`, so the line is
   given at every session start until `upskill update` runs.
 
-The Claude Code plugin needs upskill 0.9.0 or later on your `PATH`, and the
-Copilot CLI plugin needs upskill 0.9.1 or later. With an older binary the
-Copilot CLI plugin prints nothing.
+The skills work without the CLI. The update report needs upskill on your `PATH`:
+0.9.0 or later in Claude Code, and 0.9.1 or later in Copilot CLI. With an older
+binary the Copilot CLI plugin prints nothing.
 
 The sources are maintained in
 [driftsys/upskill](https://github.com/driftsys/upskill) under `skills/`. The
