@@ -109,7 +109,8 @@ at the same release. The section "Release" of the
 has the command.
 
 `pack` deletes no plugin directory. When a bundle leaves `skills/`, delete its
-two directories in `packed/` yourself.
+two directories in `packed/` yourself. In the same way, delete an old directory
+in `plugins/` when the upskill plugin gets another name.
 
 ## Project philosophy
 

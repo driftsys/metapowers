@@ -106,9 +106,10 @@ otherwise reports the available updates:
   to tell the user. It runs `upskill update --notice --repeat`, so the line is
   given at every session start until `upskill update` runs.
 
-The skills work without the CLI. The update report needs upskill on your `PATH`:
-0.9.0 or later in Claude Code, and 0.9.1 or later in Copilot CLI. With an older
-binary the Copilot CLI plugin prints nothing.
+The skills load without the CLI, but many of their steps run `upskill` commands.
+The update report needs upskill on your `PATH`: 0.9.0 or later in Claude Code,
+and 0.9.1 or later in Copilot CLI. With an older binary the Copilot CLI plugin
+prints nothing.
 
 The sources are maintained in
 [driftsys/upskill](https://github.com/driftsys/upskill) under `skills/`. The

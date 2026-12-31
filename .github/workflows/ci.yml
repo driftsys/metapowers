@@ -55,14 +55,14 @@ jobs:
         run: |
           curl -fsSL https://raw.githubusercontent.com/driftsys/upskill/main/install.sh | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      # pack deletes no old directory, so a leftover plugin must not pass.
+      - run: rm -r packed plugins
       - run: upskill pack --all --force --out packed --catalog .
       # The upskill plugin is packed from the upskill source at the same release.
       - name: Pack the upskill plugin
         run: |
           git clone --quiet --depth 1 --branch "$UPSKILL_VERSION" \
             https://github.com/driftsys/upskill "$RUNNER_TEMP/upskill"
-          # pack deletes no old directory, so a leftover plugin must not pass.
-          rm -r plugins
           cd "$RUNNER_TEMP/upskill"
           upskill pack upskill --force --out "$GITHUB_WORKSPACE/plugins" --catalog "$GITHUB_WORKSPACE"
       - name: Fail when the committed output differs
@@ -71,7 +71,7 @@ jobs:
           if [ -n "$status" ]; then
             echo "$status"
             git diff --stat
-            echo "::error::packed/, plugins/ or a marketplace file differs from a new pack run. With upskill $UPSKILL_VERSION, run 'upskill pack --all --force --out packed --catalog .' here for packed/, and the pack command in the Release section of the upskill CONTRIBUTING.md for plugins/. Commit the result."
+            echo "::error::packed/, plugins/ or a marketplace file differs from a new pack run. With upskill $UPSKILL_VERSION, run 'upskill pack --all --force --out packed --catalog .' here for packed/, and the pack command in the Release section of the upskill CONTRIBUTING.md for plugins/. Delete a directory that these commands do not write. Commit the result."
             exit 1
           fi
 
