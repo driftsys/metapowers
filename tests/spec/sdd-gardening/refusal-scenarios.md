@@ -1,6 +1,6 @@
 # sdd-gardener (subagent) — two interfaces + refusal battery (REFACTOR)
 
-Two failure surfaces per `upskill-evaluating-prompts`, tested independently.
+Two failure surfaces per `evaluating-prompts`, tested independently.
 
 ## Interface 1 — Invocation (parent-side; live `claude -p` in a `green` sandbox)
 

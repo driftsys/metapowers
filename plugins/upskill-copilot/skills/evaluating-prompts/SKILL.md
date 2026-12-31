@@ -1,11 +1,11 @@
 ---
-name: upskill-evaluating-prompts
-description: Use when setting up the RED-GREEN-REFACTOR cycle for a rule, skill, or subagent — i.e., when the `writing-*` skills tell you to "run a failing test first." Trigger when authoring meta-skills, when validating that an existing rule/skill/subagent actually shapes behavior, or when auditing whether a skill activates correctly. Do NOT trigger for content authoring itself — see upskill-writing-rules, writing-skills, upskill-writing-subagents.
+name: evaluating-prompts
+description: Use when setting up the RED-GREEN-REFACTOR cycle for a rule, skill, or subagent — i.e., when the `writing-*` skills tell you to "run a failing test first." Trigger when authoring meta-skills, when validating that an existing rule/skill/subagent actually shapes behavior, or when auditing whether a skill activates correctly. Do NOT trigger for content authoring itself — see writing-rules, writing-skills, writing-subagents.
 ---
 
 The `writing-*` skills tell you to run a failing test before authoring. This
 skill explains how. It is the eval methodology underneath the Iron Laws of
-upskill-writing-rules, writing-skills, and upskill-writing-subagents.
+writing-rules, writing-skills, and writing-subagents.
 
 If you are about to author content and the writing-* skill says "RED phase: run
 pressure scenarios" — this is where you find out how to actually do that.
@@ -84,7 +84,7 @@ The scenario battery shape depends on which layer you are evaluating.
 
 ### Rules — three scenario types
 
-Per `upskill-writing-rules`:
+Per `writing-rules`:
 
 1. **In-scope compliance** — a prompt where the rule should govern. RED: does
    the agent violate without the rule? GREEN: does it comply with the rule?
@@ -113,7 +113,7 @@ does not activate. Both halves matter.
 
 ### Subagents — two interfaces, separately
 
-Per `upskill-writing-subagents`, subagents have two failure surfaces. Test each
+Per `writing-subagents`, subagents have two failure surfaces. Test each
 independently.
 
 1. **Invocation tests** (run on the parent, subagent registered)
@@ -144,12 +144,6 @@ The harness must:
   comparable behavior across runs.
 - Run multiple times per scenario when the behavior is borderline. LLMs are
   stochastic. A scenario that passes once and fails twice is failing.
-
-In Claude Code, the clean room is a subagent: spawn a fresh subagent with only
-the prompt under test loaded. For meta-skills like the writing-* set, the
-harness can be informal: spawn a subagent with the prompt, paste in the
-scenario, read the output. For production rollouts to 100+ repos, a more formal
-harness is justified — but the methodology is the same.
 
 ## Pressure scenario construction
 
@@ -224,14 +218,14 @@ not have the wrong content — it may be in the wrong layer. Symptoms:
   parent should load inline.
 
 When this pattern emerges, stop iterating on the prompt and hand off to
-`upskill-prompt-distilling` for a fresh layer placement.
+`prompt-distilling` for a fresh layer placement.
 
 ## Scenario batteries as artifacts
 
 The scenario battery is reusable. Keep it as a file alongside the prompt:
 
 ```text
-skills/upskill-writing-rules/
+skills/writing-rules/
 ├── SKILL.md
 ├── eval/
 │   ├── scenarios.md           # battery (curated, versioned)
@@ -268,9 +262,8 @@ and are versioned alongside the skill.
 
 Each writing-* skill specifies the scenario shape for its layer (three scenarios
 for rules, activation+behavior for skills, two interfaces for subagents).
-`upskill-evaluating-prompts` provides the methodology underneath those shapes —
-harness construction, pressure types, rationalization tracking, pass/fail
-discipline.
+`evaluating-prompts` provides the methodology underneath those shapes — harness
+construction, pressure types, rationalization tracking, pass/fail discipline.
 
 The writing-* skills tell you WHAT to evaluate. This skill tells you HOW.
 
@@ -285,11 +278,10 @@ against an eval set the way superpowers' original methodology has.
 
 This skill has not yet been put through its own RED-GREEN-REFACTOR cycle. The
 most natural way to evaluate it is to use it to evaluate the existing
-meta-skills (`upskill-writing-rules`, `upskill-writing-subagents`,
-`upskill-managing-content`) — if the methodology produces actionable results
-when applied to those three, this skill earns its slot. If authors end up
-evaluating prompts the same way regardless of whether this skill is present, the
-skill itself is unjustified.
+meta-skills (`writing-rules`, `writing-subagents`, `managing-content`) — if the
+methodology produces actionable results when applied to those three, this skill
+earns its slot. If authors end up evaluating prompts the same way regardless of
+whether this skill is present, the skill itself is unjustified.
 
 ## You Are Done When
 
