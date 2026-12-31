@@ -1,10 +1,10 @@
 # diagrampowers — over-engineering harness (v0.1.0)
 
 **Question under test:** are the diagramming skills over-engineered? Reframed as
-RED-GREEN (see `upskill-evaluating-prompts`): _does the absence of these skills
-cause a worse result?_ If a capable bare model already produces equivalent
-output (RED passes on its own), the content adds nothing and is over-engineered.
-If RED fails where GREEN succeeds, the content is load-bearing.
+RED-GREEN (see `evaluating-prompts`): _does the absence of these skills cause a
+worse result?_ If a capable bare model already produces equivalent output (RED
+passes on its own), the content adds nothing and is over-engineered. If RED
+fails where GREEN succeeds, the content is load-bearing.
 
 This first pass attacks the two cheapest, highest-signal targets:
 

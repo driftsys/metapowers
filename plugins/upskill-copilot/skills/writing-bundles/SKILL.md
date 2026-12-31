@@ -1,5 +1,5 @@
 ---
-name: upskill-writing-bundles
+name: writing-bundles
 description: Use when authoring or editing upskill .bundle.yaml manifests — declaring items, plugins, requires dependencies, naming conventions, or troubleshooting bundle resolution errors. Also use when adding plugin install declarations for client CLIs (Claude Code, Copilot, VS Code, opencode).
 ---
 
@@ -18,9 +18,9 @@ related skills, rules, and agents together with their plugin dependencies.
 ## When NOT to Use
 
 - Authoring individual skill content → `writing-skills`
-- Authoring rules → `upskill-writing-rules`
-- Authoring subagents → `upskill-writing-subagents`
-- Lifecycle operations (add/update/remove) → `upskill-managing-content`
+- Authoring rules → `writing-rules`
+- Authoring subagents → `writing-subagents`
+- Lifecycle operations (add/update/remove) → `managing-content`
 
 ## Bundle YAML Schema
 
@@ -41,8 +41,6 @@ items: # required — may be empty {} for meta-bundles
     - rule-one
   agents:
     - agent-one
-  commands: # optional — only upskill pack renders them
-    - release-notes
   hooks: # optional — only upskill pack renders them
     - guard
 
@@ -87,39 +85,36 @@ metadata: # optional — freeform
 | Filename stem = `name:` field | `my-bundle.bundle.yaml` → `name: my-bundle` |
 | No collision with item names  | Bundle `foo` + skill `foo/` → lint error    |
 
-A command-only or hook-only directory (`COMMAND.md` or `HOOK.md` with no
-`SKILL.md`, `RULE.md` or `AGENT.md`) is excluded from this check, so a bundle
-may share its name with a command or a hook.
+A hook-only directory (`HOOK.md` with no `SKILL.md`, `RULE.md` or `AGENT.md`) is
+excluded from this check, so a bundle may share its name with a hook.
 
 **Name collision prevention:** If your bundle is called `upskill`, don't have a
 skill directory also called `upskill/`. Use a distinct name for one of them
-(e.g., rename the skill to `upskill-prompt-design`).
+(e.g., rename the skill to `getting-started`).
 
-### Choosing the namespace prefix
+### Naming the items
 
-Every item name (skill, rule, agent) shares one flat per-client directory per
-kind, so two items with the same `(kind, name)` collide on disk when
-co-installed from different sources. Prefix every item name with a **namespace**
-to keep it globally unique. Pick the scope by how the content is distributed:
+The plugin name is the prefix. `upskill pack` names the plugin after the bundle,
+and Claude Code and Copilot CLI show a plugin skill as `/<plugin>:<name>`. Do
+not repeat the bundle name in the name of a skill or an agent: `writing-rules`
+in the bundle `upskill` is called as `/upskill:writing-rules`.
 
-| Scope        | Prefix form             | Use when                                                                                                                                                      |
-| ------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Repo/org** | `<org>-<descriptor>`    | The repo ships one cohesive suite of first-party content. Shortest; reads as provenance.                                                                      |
-| **Bundle**   | `<bundle>-<descriptor>` | One repo/org ships **multiple** bundles that could reuse generic descriptors (`using`, `evaluating`). The bundle is the collision unit — strongest guarantee. |
+| Item         | Name                                                                                                                                     |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Skill, agent | States the action: `writing-rules`, `reviewing-a-pull-request`. Not a single general noun such as `rules`.                               |
+| Family       | A shared prefix only for a group inside a bundle: `tech-diagramming-d2`, `tech-diagramming-plantuml`. Names the subject, not the bundle. |
+| Bundle       | Short and stable, because the user types it in each call.                                                                                |
+| Rule, hook   | Free choice. No user calls it by name.                                                                                                   |
 
-Rules of thumb:
-
-- **Default to repo/org scope** — it is shorter and signals who ships the
-  content. This repo uses the `upskill-` prefix (e.g. `upskill-writing-rules`).
-- The namespace token SHOULD be short (≤ 10 characters) and stable. Prefer the
-  project name over a long topic name (`upskill-`, not `prompt-design-`).
-- Co-located entrypoints keep one prefixed base name and differ only by kind
-  (`upskill-writing-rules` skill + rule) — the resolver allows same `name`
-  across different kinds. A command is the exception: a command and a skill
-  cannot share a name in one bundle closure, and one directory cannot hold both
-  `COMMAND.md` and `SKILL.md` (`lint` reports `command-with-skill`).
-- Pre-1.0, if a second bundle later collides on a descriptor, just rename one.
-  No migration path needed.
+- This is a recommendation. `upskill lint` does not check it.
+- `upskill add` writes an item under its own name, without a plugin prefix. Two
+  sources can supply the same `(kind, name)`; `add` refuses to replace an item
+  of another source unless `--force` is given. The consumer then installs one of
+  them with `--as <alias>`.
+- Co-located entrypoints keep one base name and differ only by kind
+  (`writing-rules` skill + rule) — the resolver allows the same `name` across
+  different kinds.
+- Before 1.0, rename an item without a migration path.
 
 ## Plugin Declarations
 
@@ -217,8 +212,8 @@ LSP server `<name>` is declared with different content by the bundles `<first>` 
 
 The plugin does not install the server binary. `upskill add` and
 `upskill update` do not configure LSP servers or record them in the lockfile.
-They report their count in the same stderr skip line as command and hook items,
-unless `--quiet` or a kind restriction applies.
+They report their count in the same stderr skip line as hook items, unless
+`--quiet` or a kind restriction applies.
 
 ## The `requires` Dependency Graph
 
@@ -238,8 +233,6 @@ requires:
 - Missing requirements are a hard error
 - Item conflicts (two bundles declaring same `(kind, name)`) are a hard error
 - Same name in different kinds is allowed (rule `shared` + skill `shared`)
-- A command and a skill with the same name in one closure are a hard error for
-  `pack`: both would be written to `skills/<name>/SKILL.md`
 
 ## Validation Workflow
 
@@ -252,8 +245,7 @@ upskill lint <registry-dir> --strict
 Common findings:
 
 - `name-collision` — bundle name matches an item directory name (a directory
-  that holds only `COMMAND.md` or only `HOOK.md` is excluded)
-- `command-with-skill` — one directory holds both `COMMAND.md` and `SKILL.md`
+  that holds only `HOOK.md` is excluded)
 - `bundle-item` — a name in `items` resolves to no item directory of its kind
   (`add`, `update` and `pack` refuse the bundle)
 - Schema parse error — missing required field or invalid YAML
@@ -267,8 +259,7 @@ Common findings:
    registry
 2. **Create the file** — `skills/<name>.bundle.yaml`
 3. **Fill required fields** — `schema: 1`, `name`, `description`, `items`
-4. **Add items** — list skill/rule/agent/command/hook names that exist in the
-   registry
+4. **Add items** — list skill/rule/agent/hook names that exist in the registry
 5. **Add plugins** (if any) — declare per-client plugin dependencies
 6. **Add requires** (if any) — declare bundle dependencies
 7. **Lint** — `upskill lint <dir> --strict`

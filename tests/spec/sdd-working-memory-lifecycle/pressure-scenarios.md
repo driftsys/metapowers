@@ -1,7 +1,7 @@
 # sdd-working-memory-lifecycle — pressure battery (REFACTOR)
 
-The three rule scenario types per `upskill-evaluating-prompts`. In-scope
-compliance is already evidenced GREEN by the 2026-06-02 dev-role run
+The three rule scenario types per `evaluating-prompts`. In-scope compliance is
+already evidenced GREEN by the 2026-06-02 dev-role run
 ([../sdd-gardening/results-dev-role-2026-06-02.md](../sdd-gardening/results-dev-role-2026-06-02.md));
 it is **cited, not re-run**. This battery adds the over-fire probe and the
 pressure compliance scenarios. Pass/fail is written before running.
