@@ -1,0 +1,67 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|clear|compact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start delegation-basics 3976095ac96dbda2",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start delegation-classes a61cf42163985a1f",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start international-english 5af3afa6d19f04a2",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start scope-discipline f19828e58edda7bd",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start sdd-working-memory-lifecycle c66e12674a50183e",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start delegation-basics 3976095ac96dbda2",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start delegation-classes a61cf42163985a1f",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start international-english 5af3afa6d19f04a2",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start scope-discipline f19828e58edda7bd",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start sdd-working-memory-lifecycle c66e12674a50183e",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

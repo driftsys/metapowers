@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Delegation policies — when to delegate to a subagent, the class of each planned task (critical, standard, light, ops), and the models, reviews and reasoning effort each class gets per client",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json"
+    }
+  },
+  "license": "MIT",
+  "name": "delegation-policies",
+  "version": "0.1.0"
+}

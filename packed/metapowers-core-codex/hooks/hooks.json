@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|clear|compact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start international-english 5af3afa6d19f04a2",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start scope-discipline f19828e58edda7bd",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start international-english 5af3afa6d19f04a2",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start scope-discipline f19828e58edda7bd",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

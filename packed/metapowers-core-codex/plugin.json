@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "The scope-discipline and international-english rules, without Superpowers",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json"
+    }
+  },
+  "license": "MIT",
+  "name": "metapowers-core",
+  "version": "0.2.4"
+}

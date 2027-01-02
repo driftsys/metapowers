@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Technical diagramming skills — tool selection by journey and complexity, per-format authoring (ASCII, PlantUML, D2, draw.io) that produces durable version-controlled source+SVG diagrams, and co-located per-tool installer subagents",
+  "license": "MIT",
+  "name": "diagrampowers",
+  "version": "0.2.4"
+}

@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|clear|compact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start sdd-working-memory-lifecycle c66e12674a50183e",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start sdd-working-memory-lifecycle c66e12674a50183e",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

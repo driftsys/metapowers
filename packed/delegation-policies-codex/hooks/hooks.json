@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|clear|compact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start delegation-basics 3976095ac96dbda2",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex session-start delegation-classes a61cf42163985a1f",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start delegation-basics 3976095ac96dbda2",
+            "additionalContextLimit": 5000
+          },
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/rule.sh\" codex subagent-start delegation-classes a61cf42163985a1f",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
